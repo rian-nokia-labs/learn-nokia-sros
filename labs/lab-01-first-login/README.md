@@ -31,6 +31,7 @@ Every later lab starts from this prompt. If the first line is not `[/]`, stop an
 ## Before you start
 
 - [CLI overview](../../docs/02-sros-fundamentals/cli-overview.md)
+- [BOF](../../docs/02-sros-fundamentals/bof.md), for `admin show configuration bof`. The file-system page is not a step before `[/]`.
 - [Access](../../docs/01-lab-setup/accessing-sros.md)
 
 ## Concepts
@@ -68,6 +69,8 @@ You are not changing the router. You are entering private mode and leaving it.
 
 Look at the prompt. It should be the operational root.
 
+Type:
+
 ```text
 show version
 show card
@@ -77,11 +80,15 @@ On SR-SIM `nokia_srsim:26.7.R1`, `show version` prints `TiMOS-B-26.7.R1 both/x86
 
 Read the BOF. Do not enter `bof private`. The output is longer than one screen and stops at `--(more)--`. Space continues. `q` leaves the pager without reading the rest. A paste that follows this command is eaten by the pager. `primary-location "cf3:\config.cfg"` is on the first screen, so you can press `q` as soon as you see it.
 
+Type:
+
 ```md-cli
 admin show configuration bof
 ```
 
 Enter private mode, look at the prompt, and leave without a commit.
+
+Type:
 
 ```md-cli
 configure private
@@ -92,12 +99,7 @@ exit all
 
 ## Verify
 
-You can say, out loud:
-
-- the TiMOS release from `show version`
-- whether the first prompt line was `[/]`
-- that you read the BOF and did not open `bof private`
-- that you entered private mode and left it without a commit
+The prompt is `[/]`, and `show version` contains `TiMOS-B-26.7.R1`.
 
 ## Expected results
 
@@ -133,4 +135,3 @@ On hardware, log out. Do not save and do not reboot.
 
 - System Management Guide 26.7.R1, section 3.1 and the BOF region.
 - MD-CLI User Guide 26.7, operational mode and `configure private`.
-- Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.

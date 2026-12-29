@@ -25,7 +25,15 @@ Where the SR OS object sits, if the command you already know is Cisco IOS-XE. Th
 
 ## Why this matters
 
-The labs are in this order. The prompt, the port, and the candidate come before any protocol. [Operational commands](../02-sros-fundamentals/operational-commands.md) is where the show columns are explained.
+The prompt and the candidate come before any protocol. [Operational commands](../02-sros-fundamentals/operational-commands.md) is where the show columns are explained.
+
+Three commands are worth memorizing before any protocol:
+
+```md-cli
+configure private
+compare
+commit
+```
 
 ## Concepts
 
@@ -37,6 +45,11 @@ The license banner before `[/]` is not a prompt. Wait for `[/]`. Do not enter `b
 | a commit confirmation | `compare`, then `commit`. Success prints no success text. The `*` leaves. |
 | `interface HundredGigE` with an address on it | `1/1/c1` is the connector. `breakout c1-100g` creates `1/1/c1/1`. The address goes on `router "Base" interface "to-peer"`, and that interface binds the port. `Up/Down` is IPv4 up and IPv6 down. |
 | `interface Loopback0` | `interface "system"`, a /32. |
+
+Open these at that lab.
+
+| Command you are not typing | What you type here |
+| --- | --- |
 | a static route whose next hop is the far loopback | The next hop is the peer's link address, with `admin-state enable`. `Act Y` and protocol `Static` are the check. |
 | an OSPF `network` statement | `ospf 0`, area `0.0.0.0`, interface `"to-peer"` with `interface-type point-to-point`, and interface `"system"` with `passive true`. Delete the static route in the same candidate. Wait until the neighbor says `Full`. |
 | a neighbor nested under the BGP process, and a `network` statement | The neighbor is a sibling of the group. The group holds `peer-as` and the policy. `default-action action-type accept` is the statement that accepts routes. Leave `ebgp-default-reject-policy` at its default. Read `Up/Down` and `Rcv/Act/Sent`. The summary does not print the word Established. `0/0/0` in the first seconds is the wait. |
@@ -46,15 +59,7 @@ The license banner before `[/]` is not a prompt. Wait for `[/]`. Do not enter `b
 
 Lab 06's check is `show service vxlan` and `show service id 1 vxlan instance 1 destinations`. The Ethernet Segment table on that command stays empty. There is no customer ping.
 
-[Lab 07](../../labs/lab-07-vpls-sap/README.md) adds two SAPs in one local VPLS. The IP addresses stay on the two CE router interfaces. [Lab 08](../../labs/lab-08-vprn/README.md) builds a VPRN, its own routing instance. [Lab 09](../../labs/lab-09-pim/README.md) enables PIM on the Base router. [Lab 10](../../labs/lab-10-igmp/README.md) adds one static IGMP group on a loopback. Labs 07 and 08 have not been run. Lab 09 was run on 2026-12-29 and stays `draft`. Lab 10's static group has not been committed. `loopback { }` and `loopback true` were both rejected on `TiMOS-B-26.7.R1`.
-
-Three commands are worth memorizing before any protocol:
-
-```md-cli
-configure private
-compare
-commit
-```
+[Lab 07](../../labs/lab-07-vpls-sap/README.md), [Lab 08](../../labs/lab-08-vprn/README.md), [Lab 09](../../labs/lab-09-pim/README.md), [Lab 10](../../labs/lab-10-igmp/README.md). Open each one from the learning path.
 
 ## Check yourself
 

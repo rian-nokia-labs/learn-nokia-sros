@@ -28,7 +28,7 @@ Where PIM and a static IGMP group sit in the Base router.
 
 ## Why this matters
 
-OSPF learns the unicast route to the rendezvous point. PIM is a different protocol on the same router interfaces. Lab 09 checks the PIM neighbor. Lab 10 is where a static group would go. Lab 09 was run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29, and the PIM neighbor came up. Lab 10's static group was not committed. `TiMOS-B-26.7.R1` rejected `loopback { }` with CLI `#2002` and `loopback true` with `MGMT_CORE #2201`. Lab 10 has no loopback line to paste.
+OSPF learns the unicast route to the rendezvous point. PIM is a different protocol on the same router interfaces. [Lab 09](../../labs/lab-09-pim/README.md) checks the PIM neighbor. [Lab 10](../../labs/lab-10-igmp/README.md) has no loopback line to paste.
 
 ## Concepts
 
@@ -37,6 +37,8 @@ PIM is configured under `configure router "Base" pim`. The basic tasks are to en
 `apply-to none` does not add interfaces for you. The interfaces you name are the ones that run PIM. Lab 09 names `"system"` and `"to-peer"`. The guide's interface example also sets `admin-state enable` on each of those interfaces. `pim ipv4 admin-state` defaults to enable. These labs do not configure IPv6.
 
 The static RP is an address plus a group prefix. Both routers use r1's system address, `192.0.2.10`, and group `233.252.0.1/32`.
+
+Context only. Paste the block in [Lab 09](../../labs/lab-09-pim/README.md), not this one.
 
 ```md-cli
 pim {
@@ -60,9 +62,9 @@ pim {
 }
 ```
 
-A static IGMP group is how the command reference tests forwarding without a receiver host. `source` and `starg` are a mandatory choice. `starg` is the (*,G) entry. A static group on the point-to-point link toward the RP does not generate a join. Lab 10 would put the group on a loopback named `"receiver"`, not on `"to-peer"`. Both loopback lines that were typed were rejected, so the group was never configured.
+A static IGMP group is how the command reference tests forwarding without a receiver host. `source` and `starg` are a mandatory choice. `starg` is the (*,G) entry. A static group on the point-to-point link toward the RP does not generate a join. The group would sit on a loopback named `"receiver"`, not on `"to-peer"`. [Lab 10](../../labs/lab-10-igmp/README.md) records why that line was not committed.
 
-`show router pim neighbor` lists the adjacency. On the 2026-12-29 run, r1's neighbor on `"to-peer"` was `192.0.2.1` and r2's neighbor was `192.0.2.0`. `show router pim group` lists the multicast group. Both routers printed `No Matching Entries` because the receiver was never configured. `show router igmp static` lists the static group. With IGMP unconfigured, that show printed CLI `#2005`.
+`show router pim neighbor` lists the adjacency. On the 2026-12-29 run, r1's neighbor on `"to-peer"` was `192.0.2.1` and r2's neighbor was `192.0.2.0`.
 
 ## Check yourself
 

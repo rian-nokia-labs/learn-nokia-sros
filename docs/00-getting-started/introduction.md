@@ -29,7 +29,7 @@ Read [Prerequisites](prerequisites.md) and pick one environment in [Lab setup](.
 
 ## Concepts
 
-Lessons are drafts until someone runs them on SR OS 26.7 and records the result. A command block is the syntax from the 26.7 books. It is not a claim that this repository has executed it.
+Labs 01–06 and lab 09 record output from a 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1`. They stay `draft`. Labs 07 and 08 have not been run. Lab 10 has no loopback line to type. A command block on a concept page is context. Paste the block in the lab.
 
 The commands you type are MD-CLI. Configuration sits in a candidate until you commit it.
 

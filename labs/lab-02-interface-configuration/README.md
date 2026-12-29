@@ -46,15 +46,7 @@ Read `1/1/c1/1` from the left.
 | `c` plus a number | `c1` | Connector 1, the cage |
 | Last number | `1` | First breakout port on that connector |
 
-`1/1/c1` is the connector. `show port 1/1/c1` shows that object. The Interface Configuration Guide titles the same kind of output "QSFP28 Connector". The breakout programs the transceiver in the cage. `c1-100g` creates one 100 G port under the connector. A command that wants a port cannot use the connector. It uses the breakout port. That is why the router interface binds `1/1/c1/1`.
-
-`1/1/c1/1` is the Ethernet port. Its properties are one level deeper:
-
-- `configure port 1/1/c1/1 ethernet mode network`
-- `configure port 1/1/c1/1 ethernet encap-type dot1q`
-- `configure port 1/1/c1/1 admin-state enable`
-
-`mode` is `access`, `network`, or `hybrid`. `network` is the default, and it is the value for this router-facing link. `encap-type` is `null`, `dot1q`, or `qinq`. `dot1q` is one VLAN tag. `qinq` is two. This lab does not set `encap-type`. The guide's breakout-port example is Configured Mode `network` and Encap Type `null`, and the ping below is untagged. Setting `dot1q` would change that port. The router interface `port` leaf accepts a port and an encapsulation. These labs bind the bare port `1/1/c1/1`.
+`1/1/c1` is the connector. `1/1/c1/1` is the port this lab binds. `mode network`. Leave `encap-type` unset. The address goes on `interface "to-peer"`. The long form is on [Interfaces](../../docs/03-networking-basics/interfaces.md).
 
 A name with no `c`, such as `1/1/1`, has no connector. Skip the breakout and write that name in [physical.md](physical.md).
 
@@ -80,7 +72,9 @@ containerlab deploy -t topology.clab.yml
 
 SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI.
 
-Before the candidate, on each node:
+Before the candidate, on each node.
+
+Type:
 
 ```text
 show card state
@@ -91,6 +85,8 @@ show card state
 ## Configure
 
 On r1. This is the first `commit` in the labs. Success prints no success text. The `*` leaves the prompt. An error line means the candidate is still uncommitted.
+
+Type:
 
 ```md-cli
 configure private
@@ -123,17 +119,21 @@ commit
 exit all
 ```
 
+Do not set `encap-type dot1q`. Leave it unset. The show still reports Encap Type `null`.
+
 On r2, one address changes. The port, the breakout, the mode, and the interface name stay.
 
 | Leaf | r1 | r2 |
 | --- | --- | --- |
 | `ipv4 primary address` | `192.0.2.0` | `192.0.2.1` |
 
-`prefix-length 31`, `ethernet mode network`, `breakout c1-100g`, and interface `"to-peer"` stay. Leave `encap-type` unset on both.
+`prefix-length 31`, `ethernet mode network`, `breakout c1-100g`, and interface `"to-peer"` stay.
 
 `compare` must show the port and the interface before you commit. If it shows a BOF change, `discard` and start again.
 
 ## Verify
+
+Type:
 
 ```text
 show port 1/1/c1
@@ -151,6 +151,8 @@ Run the ping from r1. From r2, ping `192.0.2.0`.
 `show port 1/1/c1` was titled `QSFP28 Connector`, with Breakout `c1-100g`, admin up, and oper up. `show port 1/1/c1/1` was admin up, oper up, Physical Link `Yes`, Oper Speed `100 Gbps`, Configured Mode `network`, and Encap Type `null`. The paste sets `mode network` and leaves `encap-type` unset. The show still says `null`.
 
 `show router "Base" interface "to-peer"` on r1 printed:
+
+Seen on `nokia_srsim:26.7.R1`:
 
 ```text
 to-peer                          Up        Up/Down     Network 1/1/c1/1

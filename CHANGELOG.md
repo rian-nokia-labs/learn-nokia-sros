@@ -15,5 +15,6 @@
 - Added lab 09, a draft PIM neighbor on topology `sros-mcast`, and lab 10, a draft static IGMP group on that same topology. Neither lab has been run. Lessons stay `draft`.
 - Recorded the 2026-12-29 SR-SIM run of lab 09. The PIM neighbor on `"to-peer"` is the peer link address. Lab 10's empty `loopback { }` was rejected with CLI `#2002`. The fence now uses `loopback true`. The static group has not been committed. Lessons stay `draft`.
 - Recorded the same day's rerun. `loopback true` was rejected with `MGMT_CORE #2201`. Lab 10 no longer pastes a loopback line. The `TiMOS-B-26.7.R1` banner is on the container console. SSH starts at the EULA. Lessons stay `draft`.
+- The learning path is the only start order. Lab 10's path cell matches its stop. Concept-page command blocks say to paste the lab. The Containerlab page lists every topology and leaves the shared pair up through lab 05. Lessons stay `draft`.
 
 `LICENSE` is still a placeholder. Do not treat the repository as licensed for reuse until that file is replaced.

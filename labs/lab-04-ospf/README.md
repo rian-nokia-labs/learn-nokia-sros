@@ -51,6 +51,8 @@ On both routers, delete the static route that points at the peer's system addres
 
 `delete route <prefix> route-type unicast` is the key the 26.7.R1 node accepted. `compare` shows that route removed, including `admin-state enable`, and the OSPF interfaces added. The interface name is `to-peer`, the name lab 02 created.
 
+Type:
+
 ```md-cli
 configure private
 router "Base" {
@@ -82,6 +84,8 @@ Commit only when `compare` shows the static route leaving and OSPF arriving. If 
 
 ## Verify
 
+Type:
+
 ```text
 show router "Base" ospf neighbor
 show router "Base" route-table 192.0.2.20/32
@@ -90,7 +94,7 @@ ping 192.0.2.20
 
 ## Expected results
 
-The neighbor line on r1 was:
+Seen on `nokia_srsim:26.7.R1`. The neighbor line on r1 was:
 
 ```text
 to-peer                          192.0.2.20      Full       1    0       36

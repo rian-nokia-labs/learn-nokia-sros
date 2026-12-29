@@ -39,10 +39,12 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once b
 | 7 | [VPLS](../05-services/vpls.md) and [Lab 06](../../labs/lab-06-evpn-vxlan/README.md) | See one iBGP EVPN session and a VXLAN destination for a VPLS |
 | 8 | [VPLS](../05-services/vpls.md) and [Lab 07](../../labs/lab-07-vpls-sap/README.md) | Put two SAPs in one local VPLS |
 | 9 | [VPRN](../05-services/vprn.md) and [Lab 08](../../labs/lab-08-vprn/README.md) | See the peer loopback in a VPRN route table |
-| 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router |
-| 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | See one static IGMP group in PIM |
+| 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router. New pair, not the lab 02 topology |
+| 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | You will not commit a static group. There is no loopback line to type |
 
-Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. `loopback { }` was rejected with CLI `#2002`, and `loopback true` was rejected with `MGMT_CORE #2201`. The static group was never configured. There is no loopback line to type. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft on its own pair. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. You will not commit a static group. There is no loopback line to type.
+
+IS-IS, logs, upgrades, NETCONF, gNMI, and Python are map pages. They are not labs yet.
 
 ## Check yourself
 

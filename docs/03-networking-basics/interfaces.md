@@ -46,6 +46,8 @@ Read `1/1/c1/1` from the left. The first `1` is the card slot. The second `1` is
 
 A router interface is `configure router "Base" interface "<name>"`. The address goes there, not on the port. The `port` leaf binds the breakout port. These labs use `1/1/c1/1` with no VLAN. After the commit, `show router "Base" interface "to-peer"` prints admin state and `Opr(v4/v6)`. A healthy IPv4-only row on the 2026-12-29 SR-SIM run was `Up` and `Up/Down`: IPv4 up, IPv6 down. These labs do not configure IPv6.
 
+Context only. Paste the block in [Lab 02](../../labs/lab-02-interface-configuration/README.md), not this one.
+
 ```md-cli
 configure router "Base" {
     interface "to-peer" {

@@ -41,7 +41,7 @@ Both routers run OSPF in area `0.0.0.0` so each one has a route to the other sys
 
 `apply-to none` means PIM does not add interfaces on its own. Interface `"system"` and interface `"to-peer"` are named, and each has `admin-state enable`. The port stays mode `network`, and `encap-type` stays unset, so the /31 stays untagged. There is no join policy and no IGMP in this lab.
 
-A 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1` formed the PIM neighbor on `"to-peer"`. The address on that row is the peer's link address. Status stays `draft`.
+A 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1` formed the PIM neighbor on `"to-peer"`. The address on that row is the peer's link address.
 
 ## Topology
 
@@ -71,6 +71,8 @@ The 2026-12-29 check deployed `sros-mcast` from this directory on image `nokia_s
 ## Configure
 
 On r1, commit the underlay and stop. Ping `192.0.2.20` before PIM.
+
+Type:
 
 ```md-cli
 configure private
@@ -136,7 +138,9 @@ On r2, three underlay leaves change. The port, the breakout, `mode network`, the
 
 Before the PIM candidate, `show router "Base" ospf neighbor` should say `Full` and the peer system address should answer ping. On r1 that ping is `192.0.2.20`. On r2 it is `192.0.2.10`. The first look, in the same moment as the underlay commit, can be `No. of Neighbors: 0` and `No route to destination. Address: 192.0.2.20, Router Instance: "Base"`, with 0 of 5 received. r2 prints the same shape for `192.0.2.10`. That is OSPF still coming up. Wait about 20 seconds and repeat those two commands. Do not add a static route. Do not commit PIM on that first look. The success lines are `Full` and `5 packets received`.
 
-When that ping works, on r1:
+When that ping works, on r1.
+
+Type:
 
 ```md-cli
 configure private
@@ -168,20 +172,24 @@ exit all
 
 On r2 the PIM block is the same. The static RP stays `192.0.2.10`. The group prefix stays `233.252.0.1/32`. Only the underlay table above changes between the routers.
 
-`compare` must show PIM, both interfaces, and the static RP before you commit. If it shows a BOF change, `discard` and start again. A successful `commit` prints no success text. The `*` sits on the context line, `*[pr:/configure]`, the line above `A:admin@r1#`. The hostname line does not grow a `*`. After `commit` that context line is `[pr:/configure]` with no star. `configure private` prints `INFO: CLI #2070` and `INFO: CLI #2061`. `#2061` is about leaving private mode before `commit`. It is the discard warning, and a successful commit does not print it again.
+`compare` must show PIM, both interfaces, and the static RP before you commit. If it shows a BOF change, `discard` and start again. A successful `commit` prints no success text. The `*` sits on the context line, `*[pr:/configure]`, the line above `A:admin@r1#`. After `commit` that line is `[pr:/configure]`.
 
 ## Verify
 
-Before the PIM commit, on each router:
+Before the PIM commit, on each router. The wait is under Configure.
+
+Type:
 
 ```text
 show router "Base" ospf neighbor
 ping 192.0.2.20
 ```
 
-From r2, ping `192.0.2.10`. Wait for `Full` and 5 received.
+From r2, ping `192.0.2.10`.
 
-After both PIM commits:
+After both PIM commits.
+
+Type:
 
 ```text
 show router "Base" pim interface
@@ -192,9 +200,7 @@ Run those on r1 and on r2. The neighbor command is the one the show guide titles
 
 ## Expected results
 
-Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The console banner was `TiMOS-B-26.7.R1`. Both the underlay commit and the PIM commit were accepted on r1 and on r2. A second run the same day accepted the same fences. Status stays `draft`.
-
-The first look was `No. of Neighbors: 0` and `No route to destination`, 0 of 5. About 20 seconds later, with no config change, r1's OSPF neighbor was `Full`. The line below is from after the PIM commit, when the TTL column was 33. r2's row was the same shape toward `192.0.2.10`.
+Seen on `nokia_srsim:26.7.R1`. The OSPF neighbor line on r1 after the PIM commit, TTL 33. r2's row was the same shape toward `192.0.2.10`.
 
 ```text
 to-peer                          192.0.2.20      Full       1    0       33
@@ -205,6 +211,8 @@ No. of Neighbors: 1
 The ping statistics line on each router was `5 packets transmitted, 5 packets received, 0.00% packet loss`. Some reply lines were prefixed with a dot. That is the CLI progress dot meeting a carriage return. The statistics line is the result.
 
 PIM interfaces on r1. The second line is the DR. `"to-peer"` shows `192.0.2.1`.
+
+Seen on `nokia_srsim:26.7.R1`:
 
 ```text
 system                      Up   Up   1               30           auto
@@ -218,6 +226,8 @@ r2's `"system"` DR was `192.0.2.20`. Its `"to-peer"` DR was also `192.0.2.1`.
 
 PIM neighbor on r1, uptime about 5 seconds. The second line is r2's link address.
 
+Seen on `nokia_srsim:26.7.R1`:
+
 ```text
 to-peer                 1               0d 00:00:05   0d 00:01:42     105
    192.0.2.1
@@ -226,11 +236,15 @@ Neighbors : 1
 
 PIM neighbor on r2. The second line is r1's link address.
 
+Seen on `nokia_srsim:26.7.R1`:
+
 ```text
 to-peer                 1               0d 00:00:05   0d 00:01:42     105
    192.0.2.0
 Neighbors : 1
 ```
+
+Both the underlay commit and the PIM commit were accepted on r1 and on r2. A second run the same day accepted the same fences. Status stays `draft`.
 
 ## If it fails
 

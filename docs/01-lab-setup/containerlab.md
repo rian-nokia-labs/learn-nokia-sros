@@ -42,7 +42,11 @@ Skip the `docker tag` line when `docker images` already lists `nokia_srsim:26.7.
 | Lab | Topology |
 | --- | --- |
 | 01 | One `sr-1` node, no data link. [topology](../../labs/lab-01-first-login/topology.clab.yml) |
-| 02–05 | Two `sr-1` nodes and one link. [topology](../../labs/lab-02-interface-configuration/topology.clab.yml) |
+| 02–05 | Two `sr-1` nodes and one link. Leave this pair up through lab 05. [topology](../../labs/lab-02-interface-configuration/topology.clab.yml) |
+| 06 | EVPN-VXLAN on its own pair. [topology](../../labs/lab-06-evpn-vxlan/topology.clab.yml) |
+| 07 | One PE and two CEs. [topology](../../labs/lab-07-vpls-sap/topology.clab.yml) |
+| 08 | VPRN on its own pair. [topology](../../labs/lab-08-vprn/topology.clab.yml) |
+| 09–10 | PIM, then the IGMP stop, on one pair. [topology](../../labs/lab-09-pim/topology.clab.yml) |
 
 Kind is `nokia_srsim`. Type `sr-1` is one container. Do not start with a distributed chassis.
 
@@ -63,13 +67,13 @@ Loading TiMOS License for 'TiMOS-B-26.7.R1' ... OK
 
 A key from another release logs `Could not find a license matching version for 'TiMOS-B-26.7.R1'` and `ERROR: System not compatible with license`. The node then reboot-loops and SSH never opens. Stop and link a 26.7 key. Do not wait through that loop.
 
-When the lesson is finished:
+Destroy only the topology named in that lab's Put it back. Labs 02–05 share one file. Leave it up through lab 05.
 
 ```bash
 containerlab destroy -t topology.clab.yml --cleanup
 ```
 
-That destroy command is for the virtual lab only.
+That destroy command is for the virtual lab only. Do not run it on hardware.
 
 ## If it fails
 
