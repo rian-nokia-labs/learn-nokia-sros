@@ -38,7 +38,7 @@ PIM is configured under `configure router "Base" pim`. The basic tasks are to en
 
 The static RP is an address plus a group prefix. Both routers use r1's system address, `192.0.2.10`, and group `233.252.0.1/32`.
 
-Context only. Paste the block in [Lab 09](../../labs/lab-09-pim/README.md), not this one.
+> Context only. Paste the block in [Lab 09](../../labs/lab-09-pim/README.md), not this one.
 
 ```md-cli
 pim {

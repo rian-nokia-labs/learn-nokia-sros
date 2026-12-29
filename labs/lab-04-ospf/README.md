@@ -17,6 +17,8 @@ docs:
 
 # Lab 04 — OSPF
 
+Path row 5.
+
 ## What you will learn
 
 How to move the remote system address from a static route to OSPF area 0.
@@ -51,7 +53,7 @@ On both routers, delete the static route that points at the peer's system addres
 
 `delete route <prefix> route-type unicast` is the key the 26.7.R1 node accepted. `compare` shows that route removed, including `admin-state enable`, and the OSPF interfaces added. The interface name is `to-peer`, the name lab 02 created.
 
-Type:
+> Type:
 
 ```md-cli
 configure private
@@ -84,7 +86,7 @@ Commit only when `compare` shows the static route leaving and OSPF arriving. If 
 
 ## Verify
 
-Type:
+> Type:
 
 ```text
 show router "Base" ospf neighbor

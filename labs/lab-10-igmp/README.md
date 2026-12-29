@@ -23,6 +23,8 @@ docs:
 
 # Lab 10 — Static IGMP
 
+Path row 11.
+
 ## What you will learn
 
 You will not commit a static group. There is no loopback line to type.
@@ -87,7 +89,7 @@ If a private candidate is open after either error, leave it without `commit`. `I
 
 Lab 09's PIM neighbor is still on `"to-peer"`. Then stop.
 
-Type:
+> Type:
 
 ```text
 show router "Base" pim neighbor
@@ -117,18 +119,14 @@ No Matching Entries
 
 `show router igmp static` is the command the show guide uses for static (*,G) and (S,G) entries. `show router pim group` is the group table. Status stays `draft`.
 
-A later run that does commit a receiver should record interface `"receiver"`, whether `show router "Base" igmp static` lists `233.252.0.1`, and whether `show router "Base" pim group` lists that group on r2 and on r1. A missing PIM group with the static entry present is still a result to write down. Do not add PIM on `"receiver"` or a join policy to force that row. That later run is not the procedure on this page.
-
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
 | `loopback { }`, CLI `#2002`, caret under `{` | Seen on `TiMOS-B-26.7.R1`. Do not type this line. |
 | `loopback true`, `MGMT_CORE #2201`, carets under `true` | Seen on the same image. `Unknown element - 'true'`. Do not type this line. Do not put the group on `"to-peer"`. Do not add PIM on `"receiver"`. |
-| The commit rejects `starg`. Not this run | `source` and `starg` are a mandatory choice. `starg` was not reached. Record the message and stop. |
-| `show router "Base" igmp static` has no group. Not this run | Interface `"receiver"` would have to exist. It does not on this run. The recorded show is CLI `#2005` in Expected results. |
-| The static group is present and `show router "Base" pim group` is empty. Not this run | Do not move the group onto `"to-peer"`. Do not add a join policy. Do not add PIM on `"receiver"`. |
-| The show keyword is rejected. Not this run | Use `?` and record the command the node accepts. |
+
+Not this run: a rejected `starg`, an empty IGMP table, a static group with an empty PIM group, or a rejected show keyword. Record the message and stop. Do not add a loopback line, PIM on `"receiver"`, or a group on `"to-peer"`.
 
 ## Check yourself
 

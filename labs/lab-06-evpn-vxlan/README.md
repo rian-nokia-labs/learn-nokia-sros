@@ -24,6 +24,8 @@ docs:
 
 # Lab 06 — EVPN-VXLAN
 
+Path row 7.
+
 ## What you will learn
 
 How to build one VPLS between two routers and see the VXLAN destination that EVPN creates.

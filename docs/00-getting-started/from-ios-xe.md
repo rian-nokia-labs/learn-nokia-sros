@@ -27,7 +27,9 @@ Where the SR OS object sits, if the command you already know is Cisco IOS-XE. Th
 
 The prompt and the candidate come before any protocol. [Operational commands](../02-sros-fundamentals/operational-commands.md) is where the show columns are explained.
 
-Three commands are worth memorizing before any protocol:
+Three commands are worth memorizing before any protocol.
+
+> Lab 01 types the first. Lab 02 types `compare` and `commit`.
 
 ```md-cli
 configure private
@@ -59,7 +61,7 @@ Open these at that lab.
 
 Lab 06's check is `show service vxlan` and `show service id 1 vxlan instance 1 destinations`. The Ethernet Segment table on that command stays empty. There is no customer ping.
 
-[Lab 07](../../labs/lab-07-vpls-sap/README.md), [Lab 08](../../labs/lab-08-vprn/README.md), [Lab 09](../../labs/lab-09-pim/README.md), [Lab 10](../../labs/lab-10-igmp/README.md). Open each one from the learning path.
+Labs 07, 08, 09, and 10 are later rows on the learning path. Do not open them from this page.
 
 ## Check yourself
 

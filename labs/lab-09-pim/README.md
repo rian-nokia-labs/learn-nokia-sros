@@ -23,13 +23,15 @@ docs:
 
 # Lab 09 — PIM
 
+Path row 10.
+
 ## What you will learn
 
 How to enable PIM on the Base router and see the neighbor on the link.
 
 ## Why this matters
 
-The unicast route stays in OSPF. PIM is the protocol that forms the multicast adjacency. This lab stops at that neighbor. Lab 10 adds a static group on the same topology.
+The unicast route stays in OSPF. PIM is the protocol that forms the multicast adjacency. This lab stops at that neighbor. Lab 10 is a stop on this same pair. You will not commit a static group.
 
 ## Before you start
 
@@ -72,7 +74,7 @@ The 2026-12-29 check deployed `sros-mcast` from this directory on image `nokia_s
 
 On r1, commit the underlay and stop. Ping `192.0.2.20` before PIM.
 
-Type:
+> Type:
 
 ```md-cli
 configure private
@@ -140,7 +142,7 @@ Before the PIM candidate, `show router "Base" ospf neighbor` should say `Full` a
 
 When that ping works, on r1.
 
-Type:
+> Type:
 
 ```md-cli
 configure private
@@ -178,7 +180,7 @@ On r2 the PIM block is the same. The static RP stays `192.0.2.10`. The group pre
 
 Before the PIM commit, on each router. The wait is under Configure.
 
-Type:
+> Type:
 
 ```text
 show router "Base" ospf neighbor
@@ -189,7 +191,7 @@ From r2, ping `192.0.2.10`.
 
 After both PIM commits.
 
-Type:
+> Type:
 
 ```text
 show router "Base" pim interface

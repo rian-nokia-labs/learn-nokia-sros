@@ -17,6 +17,8 @@ docs:
 
 # Lab 03 — Static routing
 
+Path row 4.
+
 ## What you will learn
 
 How to put a /32 on the system interface and a static route toward the peer's /32.

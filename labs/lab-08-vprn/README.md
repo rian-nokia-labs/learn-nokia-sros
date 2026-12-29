@@ -33,6 +33,8 @@ docs:
 
 # Lab 08 — VPRN
 
+Path row 9.
+
 ## What you will learn
 
 How to build one VPRN on two routers and see the peer loopback in that VPRN's route table.

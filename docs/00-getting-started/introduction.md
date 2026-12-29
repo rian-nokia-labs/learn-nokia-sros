@@ -25,7 +25,7 @@ Each lab has one success check. When that check passes, go to the next lab. When
 
 ## Before you start
 
-Read [Prerequisites](prerequisites.md) and pick one environment in [Lab setup](../01-lab-setup/accessing-sros.md).
+Read [Prerequisites](prerequisites.md), then follow the [learning path](learning-path.md). That table is the order.
 
 ## Concepts
 

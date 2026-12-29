@@ -24,7 +24,7 @@ The order of the labs, and which pages are still only a map.
 
 Commit, compare, and discard are the tools you use in every later lab. They come before OSPF on purpose. An uncommitted edit is discarded. These labs do not roll the router back and they do not reboot.
 
-If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once before lab 01. It names that command only as the command you are not typing. [Operational commands](../02-sros-fundamentals/operational-commands.md) is the page that reads the show columns.
+If you already configure Cisco IOS-XE, read the three commands and the first table on [From IOS-XE](from-ios-xe.md) before lab 01. The second table is a lookup for later labs. That page names the IOS-XE command only as the command you are not typing. [Operational commands](../02-sros-fundamentals/operational-commands.md) is the page that reads the show columns.
 
 ## Concepts
 
@@ -41,6 +41,17 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once b
 | 9 | [VPRN](../05-services/vprn.md) and [Lab 08](../../labs/lab-08-vprn/README.md) | See the peer loopback in a VPRN route table |
 | 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router. New pair, not the lab 02 topology |
 | 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | You will not commit a static group. There is no loopback line to type |
+
+The image to run is `nokia_srsim:26.7.R1`. The front matter `release` `26.7.R2` is the top of the book range, not a second image.
+
+| Labs | Topology |
+| --- | --- |
+| 01 | Its own node |
+| 02–05 | One pair. Leave it up through lab 05 |
+| 06, 07, 08 | Each its own |
+| 09–10 | One pair. Lab 10 is a stop |
+
+The file for each row is on [Containerlab](../01-lab-setup/containerlab.md).
 
 Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft on its own pair. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. You will not commit a static group. There is no loopback line to type.
 

@@ -20,6 +20,8 @@ docs:
 
 # Lab 01 — First login
 
+Path row 1.
+
 ## What you will learn
 
 How to open the MD-CLI, read the prompt, read the BOF without writing it, and leave a private candidate without a commit.
@@ -69,7 +71,7 @@ You are not changing the router. You are entering private mode and leaving it.
 
 Look at the prompt. It should be the operational root.
 
-Type:
+> Type:
 
 ```text
 show version
@@ -80,7 +82,7 @@ On SR-SIM `nokia_srsim:26.7.R1`, `show version` prints `TiMOS-B-26.7.R1 both/x86
 
 Read the BOF. Do not enter `bof private`. The output is longer than one screen and stops at `--(more)--`. Space continues. `q` leaves the pager without reading the rest. A paste that follows this command is eaten by the pager. `primary-location "cf3:\config.cfg"` is on the first screen, so you can press `q` as soon as you see it.
 
-Type:
+> Type:
 
 ```md-cli
 admin show configuration bof
@@ -88,7 +90,7 @@ admin show configuration bof
 
 Enter private mode, look at the prompt, and leave without a commit.
 
-Type:
+> Type:
 
 ```md-cli
 configure private
@@ -128,8 +130,9 @@ On hardware, log out. Do not save and do not reboot.
 
 ## Related pages
 
-- [Lab 02](../lab-02-interface-configuration/README.md)
 - [Configuration management](../../docs/02-sros-fundamentals/configuration-management.md)
+- [Operational commands](../../docs/02-sros-fundamentals/operational-commands.md)
+- [Lab 02](../lab-02-interface-configuration/README.md)
 
 ## References
 

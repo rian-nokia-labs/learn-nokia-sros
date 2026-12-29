@@ -28,7 +28,7 @@ An interface with an IP address is not in OSPF until you name it under an area. 
 
 The context is `configure router "Base" ospf <instance> area <area-id> interface <name>`. Lab 04 uses instance `0` and area `0.0.0.0`. It adds the link interface and the system interface. The system interface should be passive so it advertises the loopback and does not hunt for a neighbor on it.
 
-Context only. Paste the block in [Lab 04](../../labs/lab-04-ospf/README.md), not this one.
+> Context only. Paste the block in [Lab 04](../../labs/lab-04-ospf/README.md), not this one.
 
 ```md-cli
 ospf 0 {

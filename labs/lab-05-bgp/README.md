@@ -23,6 +23,8 @@ docs:
 
 # Lab 05 — BGP
 
+Path row 6.
+
 ## What you will learn
 
 How to bring up one eBGP session and accept routes with a default action.

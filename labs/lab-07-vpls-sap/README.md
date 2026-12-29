@@ -26,6 +26,8 @@ docs:
 
 # Lab 07 — VPLS with SAPs
 
+Path row 8.
+
 ## What you will learn
 
 How to put two SAPs in one local VPLS and ping from one CE to the other.

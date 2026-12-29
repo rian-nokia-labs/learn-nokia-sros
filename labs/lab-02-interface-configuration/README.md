@@ -23,6 +23,8 @@ docs:
 
 # Lab 02 — Interface configuration
 
+Path row 3.
+
 ## What you will learn
 
 How to read a connector port name, commit the connector and the breakout port, then ping one hop.
@@ -65,8 +67,10 @@ Write the real port names in [physical.md](physical.md). Skip the connector bloc
 
 ## On Containerlab
 
+If this pair is already up, do not deploy again. Labs 03 through 05 reuse these nodes.
+
 ```bash
-ln -s /path/to/your-license.txt SR_SIM_license.txt
+ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
@@ -74,7 +78,7 @@ SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI.
 
 Before the candidate, on each node.
 
-Type:
+> Type:
 
 ```text
 show card state
@@ -86,7 +90,7 @@ show card state
 
 On r1. This is the first `commit` in the labs. Success prints no success text. The `*` leaves the prompt. An error line means the candidate is still uncommitted.
 
-Type:
+> Type:
 
 ```md-cli
 configure private
@@ -133,7 +137,7 @@ On r2, one address changes. The port, the breakout, the mode, and the interface 
 
 ## Verify
 
-Type:
+> Type:
 
 ```text
 show port 1/1/c1
@@ -179,7 +183,7 @@ The header is `Opr(v4/v6)`. `Up/Down` means IPv4 is up and IPv6 is down. This la
 
 ## Put it back
 
-Leave the nodes up if you are going straight to lab 03. To remove only this lab's edits, enter `configure private`, `delete` the interface and the port configuration you added, `compare`, and `commit`. On SR-SIM, `containerlab destroy -t topology.clab.yml --cleanup` from this directory removes the nodes. Do not run that on hardware.
+Leave this pair up through lab 05. Labs 03, 04, and 05 use this file. Do not destroy it between those labs. To remove only this lab's edits, enter `configure private`, `delete` the interface and the port configuration you added, `compare`, and `commit`. On SR-SIM, destroy the nodes only when lab 05 is finished: `containerlab destroy -t topology.clab.yml --cleanup` from this directory. Do not run that on hardware.
 
 ## Related pages
 

@@ -38,7 +38,7 @@ Lab 05 is one eBGP session. r1 is AS 65001. r2 is AS 65002. Each neighbor is the
 
 On SR-SIM 26.7.R1 this policy did put the far system /32 in the BGP table. It also advertised the connected /31 and the OSPF-learned peer /32 back to its owner. The neighbor line sits at the bottom of `show router "Base" bgp summary`. The command does not print the word Established. A running `Up/Down` time is the session. The first seconds after commit can show `0/0/0 (IPv4)`. About a minute later the summary was `3/0/3 (IPv4)`: received 3, active 0, sent 3. The `/31` was flag `i`. The two `/32`s were `*i`. Active stayed 0 because `show router "Base" route-table 192.0.2.20/32` was still OSPF, preference 10. The MD-CLI command reference default for `configure router bgp preference` is 170. That number was not on the summary. Do not turn `ebgp-default-reject-policy` off. The node listed `Default Reject` under the policy and still accepted those three routes.
 
-Context only. Paste the block in [Lab 05](../../labs/lab-05-bgp/README.md), not this one.
+> Context only. Paste the block in [Lab 05](../../labs/lab-05-bgp/README.md), not this one.
 
 ```md-cli
 policy-options {
