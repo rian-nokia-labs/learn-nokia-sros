@@ -4,7 +4,7 @@ slug: bof
 phase: "02-sros-fundamentals"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - file-system.md
@@ -26,17 +26,13 @@ The BOF is its own configuration region. It holds the image location, the primar
 
 ## Concepts
 
-Read the BOF from the MD-CLI with an admin show. The classic engine can print it with `show bof`. Both are reads.
+Read the BOF from the MD-CLI with an admin show. It is a read. Do not open a BOF candidate.
 
 ```md-cli
 admin show configuration bof
 ```
 
 On a 24-row terminal this output stops at `--(more)--`. Press space, or `q`, before the next command. A paste queued behind this show is consumed by the pager. `primary-location "cf3:\config.cfg"` is one line that shows the read worked.
-
-```classic
-show bof
-```
 
 You are looking for three locations: the primary configuration, the primary image, and the license. On SR-SIM, Containerlab has already filled the management address into this file. Leave it.
 

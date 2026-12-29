@@ -4,7 +4,7 @@ slug: lab-03-static-routing
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../lab-02-interface-configuration/README.md
@@ -81,11 +81,6 @@ exit all
 ```
 
 On r2, use router-id and system address `192.0.2.20`, and a static route for `192.0.2.10/32` with next hop `192.0.2.0`.
-
-```classic
-# Recognition only. Type the MD-CLI block above.
-# The next hop needs admin-state enable or the route is not installed.
-```
 
 An empty `next-hop "192.0.2.1" { }` commits and does not install a route. `show router "Base" static-route` then shows the prefix with `Act N`. The route table says `No. of Routes: 0`. Ping says `No route to destination`. Help lists `admin-state` as `enable|disable` and prints no default. `admin-state enable` is part of the paste, not a follow-up.
 

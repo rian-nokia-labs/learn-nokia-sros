@@ -4,11 +4,10 @@ slug: configuration-management
 phase: "02-sros-fundamentals"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - cli-overview.md
-  - classic-vs-mdcli.md
 docs:
   - title: "MD-CLI User Guide, Editing configuration"
     document: "Release 26.7"
@@ -26,7 +25,7 @@ How a change gets into the running configuration, and how to leave without keepi
 
 ## Why this matters
 
-The MD-CLI edits a candidate. The router does not use that candidate until `commit`. Classic CLI does not have this step. A classic command changes the running configuration immediately, which is why these labs do not type classic configuration on a model-driven node.
+The MD-CLI edits a candidate. The router does not use that candidate until `commit`.
 
 ## Concepts
 
@@ -56,18 +55,6 @@ A `*` in the prompt means the candidate has uncommitted edits. A `!` means someo
 
 ```text
 show system management-interface commit-history
-```
-
-These labs type the MD-CLI only. Classic configuration has no candidate. On a model-driven node a classic context such as `configure router interface "to-peer"` is accepted and creates nothing. A value is refused:
-
-```text
-MINOR: CLI Modification of the configuration is not allowed - 'model-driven' management interface configuration mode active.
-```
-
-```classic
-# Recognition only. Do not type this in the labs.
-# address 192.0.2.0/31
-# no shutdown
 ```
 
 ## Check yourself

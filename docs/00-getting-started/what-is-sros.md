@@ -26,7 +26,7 @@ SR OS is the software on the 7450 ESS, 7750 SR, 7950 XRS, and the Virtualized Se
 
 ## Concepts
 
-SR OS has two CLIs. The MD-CLI is the one these lessons configure with. The classic CLI is still present. In Release 26.7 the default management interface configuration mode is model-driven: MD-CLI, NETCONF, and gNMI can change configuration, and the classic CLI is read-only for configuration.
+These lessons configure with the MD-CLI. In Release 26.7 the default management interface configuration mode is model-driven: the MD-CLI, NETCONF, and gNMI can change configuration.
 
 Configuration in the MD-CLI is transactional. You edit a candidate. `commit` copies that candidate into the running configuration. Leaving the configuration mode without a commit drops the uncommitted edits.
 
@@ -39,7 +39,6 @@ The boot options file is a separate region from the router configuration. These 
 ## Related pages
 
 - [Prerequisites](prerequisites.md)
-- [Classic CLI and MD-CLI](../02-sros-fundamentals/classic-vs-mdcli.md)
 - [Learning path](learning-path.md)
 
 ## References

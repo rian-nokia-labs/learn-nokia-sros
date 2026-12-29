@@ -4,7 +4,7 @@ slug: interfaces
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../02-sros-fundamentals/configuration-management.md
@@ -48,12 +48,6 @@ configure router "Base" {
         }
     }
 }
-```
-
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
-# Classic path: configure port and configure router interface.
-# Classic enables an object with "no shutdown" rather than "admin-state enable".
 ```
 
 ## Check yourself

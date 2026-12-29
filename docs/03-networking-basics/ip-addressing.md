@@ -4,7 +4,7 @@ slug: ip-addressing
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - interfaces.md
@@ -35,11 +35,6 @@ ipv4 {
         prefix-length 31
     }
 }
-```
-
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
-# Classic path: configure router interface "name" address.
 ```
 
 Labs in this repository use documentation space `192.0.2.0/24` carved into the prefixes below. They are not a special SR OS range.

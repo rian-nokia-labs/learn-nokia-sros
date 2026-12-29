@@ -4,11 +4,10 @@ slug: lab-01-first-login
 phase: "02-sros-fundamentals"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../../docs/02-sros-fundamentals/cli-overview.md
-  - ../../docs/02-sros-fundamentals/classic-vs-mdcli.md
   - ../../docs/02-sros-fundamentals/bof.md
 docs:
   - title: "System Management Guide"
@@ -27,12 +26,11 @@ How to open the MD-CLI, read the prompt, read the BOF without writing it, and le
 
 ## Why this matters
 
-Every later lab starts from this prompt. If you cannot say which engine you are in, stop and redo this lab.
+Every later lab starts from this prompt. If the first line is not `[/]`, stop and redo this lab.
 
 ## Before you start
 
 - [CLI overview](../../docs/02-sros-fundamentals/cli-overview.md)
-- [Classic CLI and MD-CLI](../../docs/02-sros-fundamentals/classic-vs-mdcli.md)
 - [Access](../../docs/01-lab-setup/accessing-sros.md)
 
 ## Concepts
@@ -60,9 +58,7 @@ ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to the address Containerlab prints. The username is `admin`. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep. Do not copy the password into this repository.
-
-Stay in the MD-CLI for every later lab. `//` switches to the classic engine and back. These labs do not type classic configuration.
+SSH to the address Containerlab prints. The username is `admin`. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep. Do not copy the password into this repository. The prompt you want is the MD-CLI operational root, `[/]`.
 
 ## Configure
 
@@ -91,13 +87,6 @@ exit all
 ```
 
 `configure private` prints `INFO: CLI #2070` and the prompt becomes `[pr:/configure]`. With no edits there is no `*`. `exit all` prints `INFO: CLI #2074: Exiting private configuration mode` and returns to `[/]`. A clean session does not ask you to discard.
-
-```classic
-# Recognition only. Do not type this lab in the classic engine.
-# // switches engines. Walking into a context is allowed and creates nothing.
-# A value is refused while configuration-mode is model-driven:
-# MINOR: CLI Modification of the configuration is not allowed - 'model-driven' management interface configuration mode active.
-```
 
 ## Verify
 
@@ -140,6 +129,6 @@ On hardware, log out. Do not save and do not reboot.
 
 ## References
 
-- System Management Guide 26.7.R1, sections 3.1, 3.5.2, and the BOF region.
+- System Management Guide 26.7.R1, section 3.1 and the BOF region.
 - MD-CLI User Guide 26.7, operational mode and `configure private`.
 - Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.

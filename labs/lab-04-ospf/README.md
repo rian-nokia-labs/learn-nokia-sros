@@ -4,7 +4,7 @@ slug: lab-04-ospf
 phase: "04-routing"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../lab-03-static-routing/README.md
@@ -74,11 +74,6 @@ router "Base" {
 compare
 commit
 exit all
-```
-
-```classic
-# Recognition only. Type the MD-CLI block above.
-# The interface name is "to-peer", not "to-r2".
 ```
 
 Commit only when `compare` shows the static route leaving and OSPF arriving.

@@ -4,7 +4,7 @@ slug: lab-02-interface-configuration
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../../docs/02-sros-fundamentals/configuration-management.md
@@ -99,11 +99,6 @@ exit all
 ```
 
 On r2, use the same blocks with address `192.0.2.1`.
-
-```classic
-# Recognition only. Type the MD-CLI block above.
-# Classic configuration values are refused while configuration-mode is model-driven.
-```
 
 `compare` must show the port and the interface before you commit. If it shows a BOF change, `discard` and start again.
 

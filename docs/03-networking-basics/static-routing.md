@@ -4,7 +4,7 @@ slug: static-routing
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ip-addressing.md
@@ -48,12 +48,6 @@ static-routes {
 
 The Router Configuration Guide's short example omits `admin-state`. The command reference lists `enable` and `disable` and does not print a default. On SR-SIM 26.7.R1 an empty next hop commits and stays inactive (`Act N`). The route table stays empty until the leaf is `enable`. Lab 03 sets it.
 
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
-# Classic path from the Router Configuration Guide:
-# configure router static-route-entry <prefix> next-hop <address>
-```
-
 The next hop in lab 03 is the peer's address on the link you built in lab 02. The prefix is the peer's system address.
 
 Preference is how SR OS ranks protocols when both offer the same prefix. You do not need the numeric table yet. You need the protocol column in the route table so that lab 04's "OSPF replaced the static route" check is obvious.
@@ -72,4 +66,3 @@ Preference is how SR OS ranks protocols when both offer the same prefix. You do 
 
 - Router Configuration Guide 26.7.R1, IP router configuration. `static-routes route … route-type unicast next-hop`.
 - MD-CLI Command Reference Guide 26.7.R1, router commands. Static route next-hop context.
-- Classic CLI: `configure router static-route-entry next-hop`, same Router Configuration Guide.

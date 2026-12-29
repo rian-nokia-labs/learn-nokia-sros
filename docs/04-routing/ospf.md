@@ -4,7 +4,7 @@ slug: ospf
 phase: "04-routing"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../03-networking-basics/static-routing.md
@@ -42,11 +42,6 @@ ospf 0 {
         }
     }
 }
-```
-
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
-# Classic path: configure router ospf area <id> interface <name>
 ```
 
 `interface-type point-to-point` is the command-reference keyword for an Ethernet link that has only two routers. Lab 04 sets it on `interface "to-peer"`. On SR-SIM 26.7.R1 that neighbor went `Full`. Use that same interface name. `to-r2` is not the interface lab 02 creates.

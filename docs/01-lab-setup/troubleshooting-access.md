@@ -33,7 +33,7 @@ Later labs assume you can open a session. Fix access before you debug a route.
 | Deploy succeeds, SSH times out | Use the management address Containerlab printed, not a data-port address. Data ports are unnumbered until lab 02. Wait until the license line says `OK`. |
 | SSH authenticates and then closes | You may have replaced the startup configuration with a full `.cfg`. These labs do not ship one. Destroy and deploy again. |
 | Physical console is blank | Cable, baud rate, and which CPM you are on. Ask the router owner. Do not reboot the chassis as a first step. |
-| A classic prompt accepted `configure router` and then refused `address` | Stay in the MD-CLI. These labs do not type classic configuration. `//` returns to the MD-CLI. See [Classic CLI and MD-CLI](../02-sros-fundamentals/classic-vs-mdcli.md). |
+| The prompt is not `[/]` or `[pr:/configure]` | You are not at the MD-CLI prompt these labs use. Stop and open the session again from [Accessing SR OS](accessing-sros.md). |
 
 ## Related pages
 
@@ -43,4 +43,3 @@ Later labs assume you can open a session. Fix access before you debug a route.
 ## References
 
 - https://containerlab.dev/manual/kinds/sros/
-- System Management Guide 26.7.R1, section 3.5.2. Classic configuration is read-only in model-driven mode.

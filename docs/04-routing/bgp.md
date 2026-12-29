@@ -4,7 +4,7 @@ slug: bgp
 phase: "04-routing"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ospf.md
@@ -27,7 +27,7 @@ Why a new eBGP session on a model-driven node exchanges nothing until a policy a
 
 In the MD-CLI, a newly created BGP instance, group, or eBGP neighbor rejects routes. That is the RFC 8212 behavior documented in the Unicast Routing Protocols Guide. An empty policy matches nothing. An accept has to be an `action-type accept` or a `default-action` of `action-type accept`.
 
-Classic CLI keeps the old accept-everything default. These labs stay in the MD-CLI, so lab 05 includes the accept policy. It does not turn the secure default off.
+Lab 05 includes the accept policy. It does not turn `ebgp-default-reject-policy` off.
 
 ## Concepts
 
@@ -43,13 +43,6 @@ policy-options {
         }
     }
 }
-```
-
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
-# Classic path:
-# configure router policy-options policy-statement "lab-accept" default-action accept
-# configure router bgp group "e-lab" export "lab-accept" import "lab-accept"
 ```
 
 Apply that statement as the group's import policy and export policy. The command reference lists `configure router bgp export policy` and `import policy`. The group uses the same policy list. Set `peer-as` on the group to the neighbor's autonomous system, and set `autonomous-system` on the Base router to your own.

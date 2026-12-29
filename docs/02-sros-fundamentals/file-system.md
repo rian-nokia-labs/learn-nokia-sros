@@ -35,13 +35,7 @@ Compact flashes are named `cf1:`, `cf2:`, and `cf3:`. List a flash from the MD-C
 file list cf3:
 ```
 
-```classic
-# Classic configuration is refused in model-driven mode.
-# The classic file command is under "file" in the Classic CLI Command Reference.
-# Use the MD-CLI "file list" command in these labs.
-```
-
-In model-driven mode, stay in the MD-CLI and use `file list`. The command reference gives `file version` a mandatory URL, for example `file version cf3:\config.cfg`, when you need the build of a file rather than a directory listing.
+The command reference gives `file version` a mandatory URL, for example `file version cf3:\config.cfg`, when you need the build of a file rather than a directory listing.
 
 Do not remove `bof.cfg`, `config.cfg`, or the license file. Do not copy an image onto the flash as part of these labs.
 

@@ -10,7 +10,7 @@ Help customers with networking fundamentals but **no prior Nokia SR OS experienc
 
 - Five draft labs: first login, interface configuration, static routing, OSPF, BGP.
 - Labs 02–05 reuse a two-node Containerlab topology.
-- Lessons use MD-CLI, with Classic CLI comparisons, physical-hardware worksheets, and official documentation references.
+- Lessons use the MD-CLI, physical-hardware worksheets, and official documentation references.
 - `.github/workflows/docs.yml` runs `scripts/check_docs.py` for structural checks.
 - **No lab is marked `lab-verified`.** The repository `LICENSE` is a placeholder.
 

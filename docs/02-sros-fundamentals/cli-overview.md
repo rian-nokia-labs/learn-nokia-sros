@@ -4,7 +4,7 @@ slug: cli-overview
 phase: "02-sros-fundamentals"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../00-getting-started/what-is-sros.md
@@ -51,11 +51,9 @@ Help on the current word is `?`. Help does not change configuration. Tab complet
 
 ## Related pages
 
-- [Classic CLI and MD-CLI](classic-vs-mdcli.md)
 - [Configuration management](configuration-management.md)
 - [Lab 01](../../labs/lab-01-first-login/README.md)
 
 ## References
 
 - MD-CLI User Guide 26.7, Editing configuration, session modes and the prompt examples.
-- System Management Guide 26.7.R1, section 3.5.2.

@@ -4,7 +4,7 @@ slug: routing-instances
 phase: "03-networking-basics"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - interfaces.md
@@ -28,10 +28,6 @@ Every interface, static route, OSPF process, and BGP session in these labs hangs
 
 ```md-cli
 configure router "Base"
-```
-
-```classic
-configure router Base
 ```
 
 The quoted name in MD-CLI is the instance name. Show commands that take a router also take `"Base"`. When a show command omits it, the Base router is the one the books' examples inspect for these features.

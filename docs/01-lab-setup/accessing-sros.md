@@ -49,4 +49,4 @@ Use [Troubleshooting access](troubleshooting-access.md).
 ## References
 
 - Containerlab Nokia SR OS kind, credentials and management address. https://containerlab.dev/manual/kinds/sros/
-- System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01, section 3.5.2, for which CLI engine starts at login.
+- System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01, section 3.1. The default management interface configuration mode is model-driven.

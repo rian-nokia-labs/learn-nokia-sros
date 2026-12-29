@@ -4,7 +4,7 @@ slug: ""
 phase: "00-getting-started"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites: []
 docs:
@@ -39,10 +39,6 @@ One intent, then the command, then what it changes.
 
 ```md-cli
 configure private
-```
-
-```classic
-# Classic configuration is refused while configuration-mode is model-driven.
 ```
 
 ## Verify

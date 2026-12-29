@@ -4,7 +4,7 @@ slug: operational-commands
 phase: "02-sros-fundamentals"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - cli-overview.md
@@ -52,11 +52,6 @@ compare
 discard
 exit all
 admin save
-```
-
-```classic
-# Recognition only. Stay in the MD-CLI.
-# Classic admin display-config is not the command these labs type.
 ```
 
 ## Show commands these labs use

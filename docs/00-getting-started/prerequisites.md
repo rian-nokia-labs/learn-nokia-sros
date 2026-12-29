@@ -44,7 +44,6 @@ You do not need:
 | Term you will meet | Means |
 | --- | --- |
 | MD-CLI | Model-driven CLI. Configuration sits in a candidate until you commit it. |
-| Classic CLI | The older CLI. In the default model-driven mode it can show state and cannot change configuration. |
 | BOF | Boot Options File. Read it in these labs. Do not edit it. |
 | Base router | The default routing instance, named `Base`. |
 | Router interface | The IP object. It is not the same thing as a port. |
@@ -52,7 +51,7 @@ You do not need:
 
 ## Check yourself
 
-- Which of those six terms did you already know from another vendor, and which are names you had not used?
+- Which of those terms did you already know from another vendor, and which are names you had not used?
 
 ## Related pages
 
@@ -61,4 +60,4 @@ You do not need:
 
 ## References
 
-- System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01, sections 3.1 and 3.5.2. Model-driven is the default configuration mode.
+- System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01, section 3.1. Model-driven is the default configuration mode.

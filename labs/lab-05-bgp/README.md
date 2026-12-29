@@ -4,7 +4,7 @@ slug: lab-05-bgp
 phase: "04-routing"
 release: "26.7.R2"
 status: draft
-clis: [md-cli, classic]
+clis: [md-cli]
 environments: [physical, sr-sim]
 prerequisites:
   - ../lab-02-interface-configuration/README.md
@@ -92,11 +92,6 @@ exit all
 ```
 
 On r2, set `autonomous-system 65002`, `peer-as 65001`, and neighbor `192.0.2.0`. Use the same policy name.
-
-```classic
-# Recognition only. Type the MD-CLI block above.
-# The neighbor is not indented under the group in MD-CLI.
-```
 
 `export { policy ["lab-accept"] }` committed on 26.7.R1. Do not disable `ebgp-default-reject-policy`. Neighbor detail can list the policy and, under it, `Default Reject`. The routes were still accepted.
 

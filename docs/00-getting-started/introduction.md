@@ -31,7 +31,7 @@ Read [Prerequisites](prerequisites.md) and pick one environment in [Lab setup](.
 
 Lessons are drafts until someone runs them on SR OS 26.7 and records the result. A command block is the syntax from the 26.7 books. It is not a claim that this repository has executed it.
 
-MD-CLI examples are the configuration you type. Classic CLI examples are the equivalent, shown so you can recognize an older script. On a default model-driven node the classic engine will not accept that configuration.
+The commands you type are MD-CLI. Configuration sits in a candidate until you commit it.
 
 ## Check yourself
 

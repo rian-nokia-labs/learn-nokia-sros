@@ -6,15 +6,13 @@ Do not paste long excerpts. Cite the document number and the section.
 
 | Needed for | Document | Local file or URL |
 | --- | --- | --- |
-| Login, engines, candidate, commit, files, BOF | System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01 | `nokia-sr-os-system-management-guide-26.7.r1.pdf` |
+| Login, candidate, commit, files, BOF | System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01 | `nokia-sr-os-system-management-guide-26.7.r1.pdf` |
 | MD-CLI session modes, `configure private`, `compare`, `commit` | MD-CLI User Guide, Editing configuration, Release 26.7 | https://documentation.nokia.com/sr/26-7/7x50-shared/md-cli-user/edit-configuration.html |
 | MD-CLI syntax, including `configure port connector breakout` | MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01 | `nokia-sr-os-md-cli-command-reference-26.7.r1.pdf` |
-| Classic command paths | Classic CLI Command Reference Guide 26.7 | https://documentation.nokia.com/sr/26-7/7750-sr/cli-books/classic-cli-command-reference/command-tree-classic.html |
 | Show commands | Clear, Monitor, Show, and Tools Command Reference for 26.7 | Confirm the exact file on the doc portal before a lesson is marked reviewed |
 | Router interfaces and static routes | Router Configuration Guide 26.7.R1, IP router configuration | https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html |
 | OSPF, BGP, and route policy | Unicast Routing Protocols Guide 26.7.R1 | https://documentation.nokia.com/sr/26-7/7x50-shared/unicast-routing-protocols/bgp.html and the route-policies chapter beside it |
 | MD-CLI routing examples | Unicast Routing Protocols Advanced Configuration Guide for MD-CLI, up to 26.7.R2 | `nokia-sr-os-unicast-routing-protocols-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
-| Classic system examples | Basic System Configuration Advanced Configuration Guide for Classic CLI, up to 26.7.R2 | `nokia-sr-os-basic-system-advanced-configuration-guide-classic-cli-26.7.r2.pdf` |
 | What changed since older training slides | SR OS 26.7.R1 and 26.7.R2 release notes | Fetch from the doc portal. Not yet stored in the local PDF index |
 | Deploy, license, port names, partial config | Containerlab Nokia SR OS kind | https://containerlab.dev/manual/kinds/sros/ |
 
@@ -27,8 +25,7 @@ Do not paste long excerpts. Cite the document number and the section.
 
 | Command | Where it was read |
 | --- | --- |
-| `//` switches CLI engine. Model-driven mode authorizes classic CLI with read-only configuration | System Management Guide 26.7.R1, section 3.5.2, Table 29 |
-| `configure system management-interface configuration-mode` values `model-driven` (default), `classic`, `mixed` | System Management Guide 26.7.R1, section 3.1 |
+| Management interface configuration mode `model-driven` is the default these lessons use | System Management Guide 26.7.R1, section 3.1 |
 | `configure private`, `compare`, `commit`, `exit all`, `discard` | MD-CLI User Guide 26.7, Editing configuration |
 | `show system management-interface commit-history` | System Management Guide 26.7.R1, section 3.6 |
 | `configure port <id> connector breakout`, option `c1-100g` | MD-CLI Command Reference Guide 26.7.R1, port commands |
@@ -36,4 +33,3 @@ Do not paste long excerpts. Cite the document number and the section.
 | `static-routes route <prefix> route-type unicast next-hop` | Same guide, and MD-CLI command reference router commands |
 | `ospf <instance> area <area-id> interface` | MD-CLI command reference. Interfaces are not added to OSPF until configured |
 | Model-driven eBGP rejects routes until an accept policy matches | Unicast Routing Protocols Guide 26.7.R1, BGP chapter. `default-action action-type accept` is a mandatory action-type in the policy-options command reference |
-| Classic policy path `configure router policy-options policy-statement` and `action accept` | Classic CLI command reference, 26.7 |

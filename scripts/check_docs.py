@@ -53,8 +53,8 @@ def check_file(path: pathlib.Path, errors: list[str]) -> None:
     if "docs:" in block and not re.search(r"title:", block.split("docs:", 1)[1]):
         errors.append(f"{rel}: docs needs at least one entry")
     tags = FENCE.findall(text)
-    if ("md-cli" in tags) != ("classic" in tags):
-        errors.append(f"{rel}: configuration lessons need both md-cli and classic fences")
+    if "classic" in tags:
+        errors.append(f"{rel}: lessons are MD-CLI only; remove the classic fence")
     for target in LINK.findall(body):
         target = target.split()[0].strip("<>")
         if target.startswith(("http://", "https://", "mailto:", "#")):
