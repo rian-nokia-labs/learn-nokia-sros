@@ -13,5 +13,6 @@
 - Recorded the 2026-12-29 SR-SIM rerun of labs 01–06 in the lesson wording. Lab 06 reached `1/1/1 (Evpn)` and a VXLAN destination after about a minute, with no policy. Lessons stay `draft`. Added [From IOS-XE](docs/00-getting-started/from-ios-xe.md) and a show-reading section on the operational-commands page.
 - Added lab 07, a draft local VPLS with two SAPs on topology `sros-vpls`, and lab 08, a draft VPRN on topology `sros-vprn`. Neither lab has been run. Lessons stay `draft`.
 - Added lab 09, a draft PIM neighbor on topology `sros-mcast`, and lab 10, a draft static IGMP group on that same topology. Neither lab has been run. Lessons stay `draft`.
+- Recorded the 2026-12-29 SR-SIM run of lab 09. The PIM neighbor on `"to-peer"` is the peer link address. Lab 10's empty `loopback { }` was rejected with CLI `#2002`. The fence now uses `loopback true`. The static group has not been committed. Lessons stay `draft`.
 
 `LICENSE` is still a placeholder. Do not treat the repository as licensed for reuse until that file is replaced.

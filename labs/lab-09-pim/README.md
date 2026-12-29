@@ -41,7 +41,7 @@ Both routers run OSPF in area `0.0.0.0` so each one has a route to the other sys
 
 `apply-to none` means PIM does not add interfaces on its own. Interface `"system"` and interface `"to-peer"` are named, and each has `admin-state enable`. The port stays mode `network`, and `encap-type` stays unset, so the /31 stays untagged. There is no join policy and no IGMP in this lab.
 
-This repository has not run this lab. The neighbor row is a check to record.
+A 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1` formed the PIM neighbor on `"to-peer"`. The address on that row is the peer's link address. Status stays `draft`.
 
 ## Topology
 
@@ -64,9 +64,9 @@ ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28`. Wait until the operational state is `up` before you commit the breakout. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)`.
+SSH to r1 and r2 at the addresses Containerlab prints. The first session prints a Containerlab welcome and the SR OS EULA, then the MD-CLI prompt. No keypress is required. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28`. Wait until the operational state is `up` before you commit the breakout. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)`.
 
-This repository has not deployed `sros-mcast`.
+The 2026-12-29 check deployed `sros-mcast` from this directory on image `nokia_srsim:26.7.R1`. The node banner was `TiMOS-B-26.7.R1`. Containerlab's deploy log said `version=26.7.1`. Trust the banner.
 
 ## Configure
 
@@ -134,7 +134,7 @@ On r2, three underlay leaves change. The port, the breakout, `mode network`, the
 | system `address` | `192.0.2.10` | `192.0.2.20` |
 | link `address` on `"to-peer"` | `192.0.2.0` | `192.0.2.1` |
 
-Before the PIM candidate, `show router "Base" ospf neighbor` should say `Full` and the peer system address should answer ping. On r1 that ping is `192.0.2.20`. On r2 it is `192.0.2.10`. If the neighbor is not `Full`, wait and ping again. Do not commit PIM on a partial ping.
+Before the PIM candidate, `show router "Base" ospf neighbor` should say `Full` and the peer system address should answer ping. On r1 that ping is `192.0.2.20`. On r2 it is `192.0.2.10`. The first look, in the same moment as the underlay commit, can be `No. of Neighbors: 0` and `No route to destination. Address: 192.0.2.20, Router Instance: "Base"`, with 0 of 5 received. r2 prints the same shape for `192.0.2.10`. That is OSPF still coming up. Wait about 20 seconds and repeat those two commands. Do not add a static route. Do not commit PIM on that first look. The success lines are `Full` and `5 packets received`.
 
 When that ping works, on r1:
 
@@ -168,7 +168,7 @@ exit all
 
 On r2 the PIM block is the same. The static RP stays `192.0.2.10`. The group prefix stays `233.252.0.1/32`. Only the underlay table above changes between the routers.
 
-`compare` must show PIM, both interfaces, and the static RP before you commit. If it shows a BOF change, `discard` and start again. A successful `commit` prints no success text. The `*` leaves the prompt.
+`compare` must show PIM, both interfaces, and the static RP before you commit. If it shows a BOF change, `discard` and start again. A successful `commit` prints no success text. The `*` sits on the context line, `*[pr:/configure]`, the line above `A:admin@r1#`. The hostname line does not grow a `*`. After `commit` that context line is `[pr:/configure]` with no star. `configure private` prints `INFO: CLI #2070` and `INFO: CLI #2061`. `#2061` is about leaving private mode before `commit`. It is the discard warning, and a successful commit does not print it again.
 
 ## Verify
 
@@ -188,20 +188,58 @@ show router "Base" pim interface
 show router "Base" pim neighbor
 ```
 
-Run those on r1 and on r2. The neighbor command is the one the show guide titles PIM neighbor. Look for interface `"to-peer"`. Record the neighbor address the node prints. This repository has not run the show, so that address is not quoted here.
+Run those on r1 and on r2. The neighbor command is the one the show guide titles PIM neighbor. Each neighbor row is two lines. The address is on the second line, and it is the other router's `"to-peer"` address. On this /31, r1's neighbor is `192.0.2.1` and r2's neighbor is `192.0.2.0`. The second line under a PIM interface is the DR. On `"to-peer"` both routers printed DR `192.0.2.1`, which is r2's link address. The column header `DR` sits on its own line under `Mcast Send`, so read that address with the interface name above it.
 
 ## Expected results
 
-This repository has not run lab 09. There is no sample output. Status stays `draft`.
+Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The banner was `TiMOS-B-26.7.R1`. Both the underlay commit and the PIM commit were accepted on r1 and on r2. Status stays `draft`.
 
-The checks to record on a run are an OSPF neighbor in state `Full`, PIM interfaces `"system"` and `"to-peer"`, and a PIM neighbor on `"to-peer"`.
+The first look was `No. of Neighbors: 0` and `No route to destination`, 0 of 5. About 20 seconds later, with no config change, r1's OSPF neighbor was `Full`. The line below is from after the PIM commit, when the TTL column was 33. r2's row was the same shape toward `192.0.2.10`.
+
+```text
+to-peer                          192.0.2.20      Full       1    0       33
+   0.0.0.0
+No. of Neighbors: 1
+```
+
+The ping statistics line on each router was `5 packets transmitted, 5 packets received, 0.00% packet loss`. Some reply lines were prefixed with a dot. That is the CLI progress dot meeting a carriage return. The statistics line is the result.
+
+PIM interfaces on r1. The second line is the DR. `"to-peer"` shows `192.0.2.1`.
+
+```text
+system                      Up   Up   1               30           auto
+   192.0.2.10
+to-peer                     Up   Up   1               30           auto
+   192.0.2.1
+Interfaces : 2 Tunnel-Interfaces : 0
+```
+
+r2's `"system"` DR was `192.0.2.20`. Its `"to-peer"` DR was also `192.0.2.1`.
+
+PIM neighbor on r1, uptime about 5 seconds. The second line is r2's link address.
+
+```text
+to-peer                 1               0d 00:00:05   0d 00:01:42     105
+   192.0.2.1
+Neighbors : 1
+```
+
+PIM neighbor on r2. The second line is r1's link address.
+
+```text
+to-peer                 1               0d 00:00:05   0d 00:01:42     105
+   192.0.2.0
+Neighbors : 1
+```
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
 | MDA `1/1` says `booting` or `provisioned` | Wait until the operational state is `up`. `1/2` can stay `(not equipped)`. |
-| The system ping is short of 5 received | The OSPF neighbor is not `Full` yet. Wait and ping again. Do not commit PIM. |
+| `No. of Neighbors: 0`, or the ping says `No route to destination` | OSPF is still coming up. Wait about 20 seconds and repeat the neighbor show and the system ping. Do not add a static route. Do not commit PIM. Success is `Full` and `5 packets received`. |
+| `INFO: CLI #2061` as you enter private mode | That line is about leaving private mode before `commit`. A successful commit prints nothing, and the `*` leaves the context line. |
+| You are looking for `192.0.2.10` or `192.0.2.20` in the neighbor table | The second line is the peer's `"to-peer"` address. r1 sees `192.0.2.1`. r2 sees `192.0.2.0`. The DR on that link is `192.0.2.1`. |
 | `show router "Base" pim neighbor` has no row | PIM `admin-state` is `enable` on both routers, `apply-to` is `none`, and interface `"to-peer"` is named with `admin-state enable` on both. The OSPF neighbor is `Full`. |
 | The keyword `neighbor` is rejected | Use `?` under `show router "Base" pim` and record the command that lists neighbors. |
 | The commit rejects the static RP | Stop and record the message. Do not add a candidate RP or a join policy in this lesson. |
