@@ -12,6 +12,9 @@ docs:
   - title: "MD-CLI Command Reference Guide, port commands"
     document: "3HE 22309 AAAD TQZZA 01"
     source: "nokia-sr-os-md-cli-command-reference-26.7.r1.pdf"
+  - title: "Interface Configuration Guide, Port types"
+    document: "3HE 22305 AAAB TQZZA 01"
+    source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/interface-configuration/ports.html"
   - title: "Router Configuration Guide, IP router configuration"
     document: "Release 26.7.R1"
     source: "https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html"
@@ -21,7 +24,7 @@ docs:
 
 ## What you will learn
 
-The difference between a port and a router interface, and what a connector breakout does.
+The difference between a connector, a breakout port, and a router interface, and how to read a name such as `1/1/c1/1`.
 
 ## Why this matters
 
@@ -29,11 +32,19 @@ An IP address does not go on the port object. It goes on a router interface in t
 
 ## Concepts
 
-A port is the physical or breakout object under `configure port`. Its administrative state is `admin-state`. Until it is `enable`, the router interface bound to it stays down.
+Read `1/1/c1/1` from the left. The first `1` is the card slot. The second `1` is the MDA. `c1` is connector 1, the cage. The last `1` is the first breakout port on that connector.
 
-A connector is the cage. The command reference defines `configure port <id> connector breakout`. Setting the breakout creates the ports under that connector. `c1-100g` is one of the listed options: one 100 G port. The shared SR-SIM topology uses an MDA of type `me12-100gb-qsfp28` and lab 02 sets `c1-100g` so `1/1/c1/1` exists. A physical port with no `c` in the name has no breakout step.
+`1/1/c1` is the connector. `show port 1/1/c1` shows it. The Interface Configuration Guide titles that output "QSFP28 Connector". `configure port 1/1/c1 connector breakout` programs the transceiver. `c1-100g` creates one 100 G port. The connector cannot be used where a command wants a port. The breakout port can. A name with no `c`, such as `1/1/1`, has no breakout step. The shared SR-SIM topology uses an MDA of type `me12-100gb-qsfp28`, and lab 02 sets `c1-100g` so `1/1/c1/1` exists.
 
-A router interface is `configure router "Base" interface "<name>"`. The Router Configuration Guide shows `admin-state`, `port`, and `ipv4 primary address` plus `prefix-length` on that object.
+`1/1/c1/1` is the Ethernet port. Its properties are one level deeper:
+
+- `configure port 1/1/c1/1 ethernet mode network`
+- `configure port 1/1/c1/1 ethernet encap-type dot1q`
+- `configure port 1/1/c1/1 admin-state enable`
+
+`mode` is `access`, `network`, or `hybrid`. The default is `network`. `encap-type` is `null`, `dot1q`, or `qinq`. `dot1q` is one VLAN tag. `qinq` is two. The guide's breakout-port example is Configured Mode `network` and Encap Type `null`. Lab 02 sets `mode network` and does not set `encap-type`, so the link stays untagged. Until `admin-state` is `enable`, the router interface bound to the port stays down.
+
+A router interface is `configure router "Base" interface "<name>"`. The address goes there, not on the port. The `port` leaf binds the breakout port. These labs use `1/1/c1/1` with no VLAN.
 
 ```md-cli
 configure router "Base" {
@@ -54,6 +65,7 @@ configure router "Base" {
 
 - You set the IPv4 address and ping still fails. Which object, the port or the router interface, can still be administratively down?
 - On SR-SIM, why does lab 02 configure the connector before it configures `1/1/c1/1`?
+- In `1/1/c1/1`, which part is the connector, and which object gets `ethernet mode` and `encap-type`?
 
 ## Related pages
 
@@ -63,5 +75,7 @@ configure router "Base" {
 
 ## References
 
-- MD-CLI Command Reference Guide 26.7.R1, port commands. `connector breakout` options include `c1-100g`.
+- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01, port commands. `connector breakout` creates the ports under the connector. Options include `c1-100g`. `ethernet mode` is `access`, `network`, or `hybrid`. `ethernet encap-type` is `null`, `dot1q`, or `qinq`.
+- Interface Configuration Guide 26.7.R1, 3HE 22305 AAAB TQZZA 01, Port types. A connector accepts the transceiver. The connector cannot be used as a port. The breakout port can. The Ethernet mode default is `network`.
+- Interface Configuration Guide 26.7.R1, Configuring physical ports with CLI. `show port 1/1/c1` is the connector. `show port 1/1/c1/1` is the Ethernet port. The book example shows Configured Mode `network` and Encap Type `null`.
 - Router Configuration Guide 26.7.R1, IP router configuration. Interface `admin-state`, `port`, and `ipv4 primary`.

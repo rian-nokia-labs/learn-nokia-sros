@@ -13,6 +13,9 @@ docs:
   - title: "MD-CLI Command Reference Guide, port commands"
     document: "3HE 22309 AAAD TQZZA 01"
     source: "nokia-sr-os-md-cli-command-reference-26.7.r1.pdf"
+  - title: "Interface Configuration Guide, Port types"
+    document: "3HE 22305 AAAB TQZZA 01"
+    source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/interface-configuration/ports.html"
   - title: "Router Configuration Guide, IP router configuration"
     document: "Release 26.7.R1"
     source: "https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html"
@@ -22,7 +25,7 @@ docs:
 
 ## What you will learn
 
-How to commit a port and a router interface, then ping one hop.
+How to read a connector port name, commit the connector and the breakout port, then ping one hop.
 
 ## Why this matters
 
@@ -34,7 +37,26 @@ The address lives on the router interface. The port has to be up first. `compare
 
 ## Concepts
 
-Private mode, a connector breakout of `c1-100g` on SR-SIM, and a Base router interface named `to-peer`.
+Read `1/1/c1/1` from the left.
+
+| Piece | In `1/1/c1/1` | What it is |
+| --- | --- | --- |
+| First number | `1` | Card slot |
+| Second number | `1` | MDA |
+| `c` plus a number | `c1` | Connector 1, the cage |
+| Last number | `1` | First breakout port on that connector |
+
+`1/1/c1` is the connector. `show port 1/1/c1` shows that object. The Interface Configuration Guide titles the same kind of output "QSFP28 Connector". The breakout programs the transceiver in the cage. `c1-100g` creates one 100 G port under the connector. A command that wants a port cannot use the connector. It uses the breakout port. That is why the router interface binds `1/1/c1/1`.
+
+`1/1/c1/1` is the Ethernet port. Its properties are one level deeper:
+
+- `configure port 1/1/c1/1 ethernet mode network`
+- `configure port 1/1/c1/1 ethernet encap-type dot1q`
+- `configure port 1/1/c1/1 admin-state enable`
+
+`mode` is `access`, `network`, or `hybrid`. `network` is the default, and it is the value for this router-facing link. `encap-type` is `null`, `dot1q`, or `qinq`. `dot1q` is one VLAN tag. `qinq` is two. This lab does not set `encap-type`. The guide's breakout-port example is Configured Mode `network` and Encap Type `null`, and the ping below is untagged. Setting `dot1q` would change that port. The router interface `port` leaf accepts a port and an encapsulation. These labs bind the bare port `1/1/c1/1`.
+
+A name with no `c`, such as `1/1/1`, has no connector. Skip the breakout and write that name in [physical.md](physical.md).
 
 ## Topology
 
@@ -80,6 +102,9 @@ port 1/1/c1 {
 }
 port 1/1/c1/1 {
     admin-state enable
+    ethernet {
+        mode network
+    }
 }
 router "Base" {
     interface "to-peer" {
@@ -105,6 +130,7 @@ On r2, use the same blocks with address `192.0.2.1`.
 ## Verify
 
 ```text
+show port 1/1/c1
 show port 1/1/c1/1
 show router "Base" interface "to-peer"
 ping 192.0.2.1
@@ -114,7 +140,9 @@ Run the ping from r1. From r2, ping `192.0.2.0`.
 
 ## Expected results
 
-`compare` listed the connector, the breakout port, and `interface "to-peer"`. `commit` was accepted with no extra prompt. `show port 1/1/c1/1` was admin up, oper up, physical link yes, 100 Gbps. Ping from each side was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
+`compare` listed the connector, the breakout port, and `interface "to-peer"`. `commit` was accepted with no extra prompt. `show port 1/1/c1/1` was admin up, oper up, physical link yes, 100 Gbps. Ping from each side was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. That run did not set `ethernet mode`, and it did not record the mode or encap lines.
+
+On `show port 1/1/c1`, look for breakout `c1-100g`. On `show port 1/1/c1/1`, look for Configured Mode `network` and Encap Type `null`. Those two fields are what the Interface Configuration Guide prints for this kind of port. Status stays `draft`.
 
 ## If it fails
 
@@ -129,6 +157,7 @@ Run the ping from r1. From r2, ping `192.0.2.0`.
 
 - Before commit, which datastore held the address?
 - Why is the address not under `configure port`?
+- In `1/1/c1/1`, which part is the connector, and which object gets `ethernet mode` and `encap-type`?
 
 ## Put it back
 
@@ -141,5 +170,7 @@ Leave the nodes up if you are going straight to lab 03. To remove only this lab'
 
 ## References
 
-- MD-CLI Command Reference Guide 26.7.R1, `configure port connector breakout`, option `c1-100g`.
-- Router Configuration Guide 26.7.R1, interface `admin-state`, `port`, and `ipv4 primary`.
+- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure port connector breakout` creates the ports under the connector. `c1-100g` is one option. `ethernet mode` is `access`, `network`, or `hybrid`. `ethernet encap-type` is `null`, `dot1q`, or `qinq`.
+- Interface Configuration Guide 26.7.R1, 3HE 22305 AAAB TQZZA 01, Port types. A connector accepts the transceiver. The connector cannot be used as a port. The breakout port can. The Ethernet mode default is `network`.
+- Interface Configuration Guide 26.7.R1, Configuring physical ports with CLI. `show port 1/1/c1` is the connector. `show port 1/1/c1/1` is the Ethernet port, with Configured Mode `network` and Encap Type `null` in the book example.
+- Router Configuration Guide 26.7.R1, interface `admin-state`, `port`, and `ipv4 primary`. The MD-CLI `port` leaf is a port and an encapsulation. This lab binds `1/1/c1/1`.

@@ -10,6 +10,7 @@ Do not paste long excerpts. Cite the document number and the section.
 | MD-CLI session modes, `configure private`, `compare`, `commit` | MD-CLI User Guide, Editing configuration, Release 26.7 | https://documentation.nokia.com/sr/26-7/7x50-shared/md-cli-user/edit-configuration.html |
 | MD-CLI syntax, including `configure port connector breakout` | MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01 | `nokia-sr-os-md-cli-command-reference-26.7.r1.pdf` |
 | Show commands | Clear, Monitor, Show, and Tools Command Reference for 26.7 | Confirm the exact file on the doc portal before a lesson is marked reviewed |
+| Connector and breakout port names, Ethernet mode, encapsulation | Interface Configuration Guide 26.7.R1, 3HE 22305 AAAB TQZZA 01, Port types | https://documentation.nokia.com/sr/26-7/7750-sr/books/interface-configuration/ports.html |
 | Router interfaces and static routes | Router Configuration Guide 26.7.R1, IP router configuration | https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html |
 | OSPF, BGP, and route policy | Unicast Routing Protocols Guide 26.7.R1 | https://documentation.nokia.com/sr/26-7/7x50-shared/unicast-routing-protocols/bgp.html and the route-policies chapter beside it |
 | MD-CLI routing examples | Unicast Routing Protocols Advanced Configuration Guide for MD-CLI, up to 26.7.R2 | `nokia-sr-os-unicast-routing-protocols-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
@@ -29,6 +30,7 @@ Do not paste long excerpts. Cite the document number and the section.
 | `configure private`, `compare`, `commit`, `exit all`, `discard` | MD-CLI User Guide 26.7, Editing configuration |
 | `show system management-interface commit-history` | System Management Guide 26.7.R1, section 3.6 |
 | `configure port <id> connector breakout`, option `c1-100g` | MD-CLI Command Reference Guide 26.7.R1, port commands |
+| `configure port <id> ethernet mode` (`access`, `network`, `hybrid`) and `ethernet encap-type` (`null`, `dot1q`, `qinq`). Ethernet mode default is `network` | MD-CLI Command Reference Guide 26.7.R1, port commands, and Interface Configuration Guide 26.7.R1, Port types |
 | `configure router "Base" interface` with `admin-state`, `port`, and `ipv4 primary` | Router Configuration Guide 26.7.R1, IP router configuration |
 | `static-routes route <prefix> route-type unicast next-hop` | Same guide, and MD-CLI command reference router commands |
 | `ospf <instance> area <area-id> interface` | MD-CLI command reference. Interfaces are not added to OSPF until configured |
