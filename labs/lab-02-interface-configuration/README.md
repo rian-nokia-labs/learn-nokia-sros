@@ -1,0 +1,146 @@
+---
+title: "Lab 02 — Interface configuration"
+slug: lab-02-interface-configuration
+phase: "03-networking-basics"
+release: "26.7.R2"
+status: draft
+clis: [md-cli, classic]
+environments: [physical, sr-sim]
+prerequisites:
+  - ../../docs/02-sros-fundamentals/configuration-management.md
+  - ../../docs/03-networking-basics/interfaces.md
+docs:
+  - title: "MD-CLI Command Reference Guide, port commands"
+    document: "3HE 22309 AAAD TQZZA 01"
+    source: "nokia-sr-os-md-cli-command-reference-26.7.r1.pdf"
+  - title: "Router Configuration Guide, IP router configuration"
+    document: "Release 26.7.R1"
+    source: "https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html"
+---
+
+# Lab 02 — Interface configuration
+
+## What you will learn
+
+How to commit a port and a router interface, then ping one hop.
+
+## Why this matters
+
+The address lives on the router interface. The port has to be up first. `compare` is how you see that candidate before it becomes the running configuration.
+
+## Before you start
+
+[Lab 01](../lab-01-first-login/README.md) and [Interfaces](../../docs/03-networking-basics/interfaces.md).
+
+## Concepts
+
+Private mode, a connector breakout of `c1-100g` on SR-SIM, and a Base router interface named `to-peer`.
+
+## Topology
+
+Labs 03, 04, and 05 reuse this file. Deploy it once and keep the nodes up.
+
+```text
+r1 1/1/c1/1  --------  1/1/c1/1 r2
+   192.0.2.0/31           192.0.2.1/31
+```
+
+## On a physical router
+
+Write the real port names in [physical.md](physical.md). Skip the connector block when the name has no `c`. You need two routers for the ping, or one router and a device that answers ICMP on 192.0.2.1.
+
+## On Containerlab
+
+```bash
+ln -s /path/to/your-license.txt SR_SIM_license.txt
+containerlab deploy -t topology.clab.yml
+```
+
+SSH to r1 and r2 at the addresses Containerlab prints.
+
+## Configure
+
+On r1, in the MD-CLI:
+
+```md-cli
+configure private
+port 1/1/c1 {
+    admin-state enable
+    connector {
+        breakout c1-100g
+    }
+}
+port 1/1/c1/1 {
+    admin-state enable
+}
+router "Base" {
+    interface "to-peer" {
+        admin-state enable
+        port 1/1/c1/1
+        ipv4 {
+            primary {
+                address 192.0.2.0
+                prefix-length 31
+            }
+        }
+    }
+}
+compare
+commit
+exit all
+```
+
+On r2, use the same blocks with address `192.0.2.1`.
+
+```classic
+# Refused while configuration-mode is model-driven. Shown so you can read an older script.
+# configure port 1/1/c1 connector breakout c1-100g
+# configure port 1/1/c1 no shutdown
+# configure port 1/1/c1/1 no shutdown
+# configure router interface "to-peer" address 192.0.2.0/31
+# configure router interface "to-peer" port 1/1/c1/1
+# configure router interface "to-peer" no shutdown
+```
+
+`compare` must show the port and the interface before you commit. If it shows a BOF change, `discard` and start again.
+
+## Verify
+
+```text
+show port 1/1/c1/1
+show router "Base" interface "to-peer"
+ping 192.0.2.1
+```
+
+Run the ping from r1. From r2, ping `192.0.2.0`.
+
+## Expected results
+
+`compare` listed the new port and interface. After commit the prompt has no `*`. Ping gets replies. This repository has not executed this lab. Treat a syntax error as a reason to read the `?` help and the port command reference, not as a reason to guess a different leaf.
+
+## If it fails
+
+| What you see | What to check |
+| --- | --- |
+| Breakout is rejected | The MDA type in the topology is `me12-100gb-qsfp28`. `c1-100g` is a documented option. If help lists a different 100 G option for this card, use that option and write it in `physical.md`. |
+| Interface is down | Port `admin-state` is still disable, or the connector was not enabled. |
+| Ping times out and the interface is up | You are pinging a management address, or r2 does not have 192.0.2.1. |
+
+## Check yourself
+
+- Before commit, which datastore held the address?
+- Why is the address not under `configure port`?
+
+## Put it back
+
+Leave the nodes up if you are going straight to lab 03. To remove only this lab's edits, enter `configure private`, `delete` the interface and the port configuration you added, `compare`, and `commit`. On SR-SIM, `containerlab destroy -t topology.clab.yml --cleanup` from this directory removes the nodes. Do not run that on hardware.
+
+## Related pages
+
+- [Lab 03](../lab-03-static-routing/README.md)
+- [IP addressing](../../docs/03-networking-basics/ip-addressing.md)
+
+## References
+
+- MD-CLI Command Reference Guide 26.7.R1, `configure port connector breakout`, option `c1-100g`.
+- Router Configuration Guide 26.7.R1, interface `admin-state`, `port`, and `ipv4 primary`.

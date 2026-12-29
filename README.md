@@ -1,0 +1,35 @@
+# Learn Nokia SR OS
+
+Hands-on lessons for people who already understand IP, static routes, a single-area OSPF adjacency, and a single eBGP session, and who have never operated Nokia SR OS.
+
+The subject is the operating system. The same lessons run on a physical Nokia router and on a Containerlab SR-SIM node. Chassis type is a variable you write down, not the course.
+
+## Start here
+
+1. [Who this is for](docs/00-getting-started/prerequisites.md)
+2. [What SR OS is](docs/00-getting-started/what-is-sros.md)
+3. [Learning path](docs/00-getting-started/learning-path.md)
+4. [Lab 01, first login](labs/lab-01-first-login/README.md)
+
+## Two ways to practice
+
+| Environment | How you start |
+| --- | --- |
+| Physical router | [Reach the CLI](docs/01-lab-setup/accessing-sros.md) on the console or management address you were given. Do not assume the router is factory default. |
+| Containerlab | [SR-SIM setup](docs/01-lab-setup/containerlab.md). Kind `nokia_srsim`, type `sr-1`. You bring the image and the license. This repository does not contain either. |
+
+## Status
+
+Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet.
+
+The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](references/official-documentation.md).
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `docs/` | Concept pages, in learning order |
+| `labs/` | Hands-on labs. Labs 02–05 share one two-node topology |
+| `containerlab/` | How to obtain the SR-SIM image and where the license file lives |
+| `references/` | The Nokia books these lessons are checked against |
+| `docs/_template.md` | The template for a new lesson |

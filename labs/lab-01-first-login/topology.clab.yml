@@ -1,0 +1,16 @@
+# One SR-1. No data ports. License file is local and gitignored.
+name: sros-lab-01
+
+mgmt:
+  network: sros-lab-01-mgmt
+  ipv4-subnet: 172.31.91.0/24
+
+topology:
+  kinds:
+    nokia_srsim:
+      type: sr-1
+      image: nokia_srsim:26.7.R1
+      license: SR_SIM_license.txt
+  nodes:
+    r1:
+      kind: nokia_srsim

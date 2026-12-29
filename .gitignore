@@ -1,0 +1,7 @@
+# SR-SIM licenses never belong in this repository.
+*.lic
+SR_SIM_license.txt
+licenses/
+
+# Local agent config
+.grok/

@@ -1,0 +1,50 @@
+---
+title: "Learning path"
+slug: learning-path
+phase: "00-getting-started"
+release: "26.7.R2"
+status: draft
+clis: []
+environments: [physical, sr-sim]
+prerequisites:
+  - prerequisites.md
+docs:
+  - title: "System Management Guide"
+    document: "3HE 22326 AAAB TQZZA 01"
+    source: "https://documentation.nokia.com/"
+---
+
+# Learning path
+
+## What you will learn
+
+The order of the first five labs, and what waits until after them.
+
+## Why this matters
+
+Commit, compare, and rollback are the tools you use in every later lab. They come before OSPF on purpose.
+
+## Concepts
+
+| Order | Page or lab | You can do this when it is finished |
+| --- | --- | --- |
+| 1 | [CLI](../02-sros-fundamentals/cli-overview.md) and [Lab 01](../../labs/lab-01-first-login/README.md) | Say which CLI engine you are in |
+| 2 | [Configuration](../02-sros-fundamentals/configuration-management.md) and [Lab 02](../../labs/lab-02-interface-configuration/README.md) | Commit an address on a router interface and ping the peer |
+| 3 | [Static routing](../03-networking-basics/static-routing.md) and [Lab 03](../../labs/lab-03-static-routing/README.md) | See a static route in the route table |
+| 4 | [OSPF](../04-routing/ospf.md) and [Lab 04](../../labs/lab-04-ospf/README.md) | See that prefix learned by OSPF after the static route is gone |
+| 5 | [BGP](../04-routing/bgp.md) and [Lab 05](../../labs/lab-05-bgp/README.md) | See one eBGP session and the peer loopback |
+
+After those five: IS-IS, services, logs, upgrades, NETCONF, gNMI, and Python. The pages exist so the map is visible. They are not labs yet.
+
+## Check yourself
+
+- Why is the static route lab before the OSPF lab if you already know both?
+
+## Related pages
+
+- [What SR OS is](what-is-sros.md)
+- [Prerequisites](prerequisites.md)
+
+## References
+
+- System Management Guide 26.7.R1, 3HE 22326 AAAB TQZZA 01, section 3.6, for commit history.
