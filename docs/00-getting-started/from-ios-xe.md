@@ -46,6 +46,8 @@ The license banner before `[/]` is not a prompt. Wait for `[/]`. Do not enter `b
 
 Lab 06's check is `show service vxlan` and `show service id 1 vxlan instance 1 destinations`. The Ethernet Segment table on that command stays empty. There is no customer ping.
 
+[Lab 07](../../labs/lab-07-vpls-sap/README.md) adds two SAPs in one local VPLS. The IP addresses stay on the two CE router interfaces. [Lab 08](../../labs/lab-08-vprn/README.md) builds a VPRN, its own routing instance. Neither lab has been run.
+
 Three commands are worth memorizing before any protocol:
 
 ```md-cli

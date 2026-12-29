@@ -14,6 +14,8 @@ Do not paste long excerpts. Cite the document number and the section.
 | Router interfaces and static routes | Router Configuration Guide 26.7.R1, IP router configuration | https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html |
 | OSPF, BGP, and route policy | Unicast Routing Protocols Guide 26.7.R1 | https://documentation.nokia.com/sr/26-7/7x50-shared/unicast-routing-protocols/bgp.html and the route-policies chapter beside it |
 | EVPN-VXLAN VPLS | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2) | `nokia-sr-os-layer-2-services-evpn-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
+| VPRN service | Layer 3 Services Guide 26.7.R1, 3HE 22307 AAAB TQZZA 01, VPRN service | https://documentation.nokia.com/sr/26-7/7x50-shared/layer-3-services/vprn-service.html |
+| LDP, MPLS, and RSVP interfaces | MPLS Guide 26.7, Label Distribution Protocol | https://documentation.nokia.com/sr/26-7/7x50-shared/mpls/label-distribution-protocol-mpls.html |
 | MD-CLI routing examples | Unicast Routing Protocols Advanced Configuration Guide for MD-CLI, up to 26.7.R2 | `nokia-sr-os-unicast-routing-protocols-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
 | What changed since older training slides | SR OS 26.7.R1 and 26.7.R2 release notes | Fetch from the doc portal. Not yet stored in the local PDF index |
 | Deploy, license, port names, partial config | Containerlab Nokia SR OS kind | https://containerlab.dev/manual/kinds/sros/ |
@@ -40,3 +42,9 @@ Do not paste long excerpts. Cite the document number and the section.
 | A BGP neighbor that is not on a local subnet uses the system address as its source | Unicast Routing Protocols Guide 26.7.R1, BGP sessions |
 | `configure router bgp group family evpn` and `rapid-update evpn` | MD-CLI Command Reference Guide 26.7.R1, router commands. The group's `family ipv4` default is false |
 | `configure service vpls` with `vxlan instance vni`, `bgp` route distinguisher and route target, and `bgp-evpn vxlan admin-state enable` | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, EVPN for VXLAN Tunnels (Layer 2) |
+| `configure service vpls sap` | Same guide, PE-1 example: an empty `sap 1/2/1:1 { }` on a dot1q port. MD-CLI Command Reference Guide 26.7.R1, service commands. A SAP needs an access port |
+| `configure router bgp group family vpn-ipv4` | MD-CLI Command Reference Guide 26.7.R1, router commands. Same `family` container as `evpn` and `ipv4`. Lab 08 sets `vpn-ipv4 true` and does not set `ipv4` |
+| `configure router "Base" mpls` and `rsvp` interface `admin-state` | MD-CLI Command Reference Guide 26.7.R1, router commands. An MPLS interface must exist and be enabled, and a corresponding RSVP interface must also be configured. Interface `admin-state` default is enable |
+| `configure router "Base" ldp interface-parameters interface` | MPLS Guide 26.7, Label Distribution Protocol, and the MD-CLI command reference. Interface `admin-state` default is enable. Lab 08 also sets `ipv4 admin-state enable` |
+| `configure service vprn bgp-ipvpn mpls` with a route distinguisher, `vrf-target`, and `auto-bind-tunnel resolution-filter ldp` | Layer 3 Services Guide 26.7.R1, 3HE 22307 AAAB TQZZA 01, VPRN service. The MPLS block's shape is the PE example in EVPN for VXLAN Tunnels (Layer 3) |
+| VPRN interface `loopback` instead of `sap` | Layer 3 Services Guide 26.7.R1, VPRN service. The command reference also has an empty `loopback` container under `network-interface`. Lab 08 uses `interface` and has not been run |

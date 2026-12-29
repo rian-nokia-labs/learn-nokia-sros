@@ -1,0 +1,25 @@
+# Lab 08. One link, two integrated SR-1 nodes. Not sros-pair and not sros-evpn.
+# MDA 1 matches the c1-100g breakout set in the lesson.
+name: sros-vprn
+
+mgmt:
+  network: sros-vprn-mgmt
+  ipv4-subnet: 172.31.94.0/24
+
+topology:
+  kinds:
+    nokia_srsim:
+      type: sr-1
+      image: nokia_srsim:26.7.R1
+      license: SR_SIM_license.txt
+      components:
+        - mda:
+            - slot: 1
+              type: me12-100gb-qsfp28
+  nodes:
+    r1:
+      kind: nokia_srsim
+    r2:
+      kind: nokia_srsim
+  links:
+    - endpoints: ["r1:1/1/c1/1", "r2:1/1/c1/1"]

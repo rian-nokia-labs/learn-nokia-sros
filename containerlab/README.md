@@ -47,4 +47,4 @@ A file named `*.partial.cfg` is appended to Containerlab's default startup confi
 
 ## Port name in these labs
 
-The labs 02–05 topology connects `r1:1/1/c1/1` to `r2:1/1/c1/1` and sets MDA 1 to `me12-100gb-qsfp28`. Lab 06 uses the same port pair on its own topology, `sros-evpn`. The MD-CLI command reference lists `c1-100g` as a connector breakout. Lab 02 sets that breakout so `1/1/c1/1` exists. A physical router uses the port name you record in `physical.md`, which may not contain a `c`.
+The labs 02–05 topology connects `r1:1/1/c1/1` to `r2:1/1/c1/1` and sets MDA 1 to `me12-100gb-qsfp28`. Lab 06 uses the same port pair on its own topology, `sros-evpn`. Lab 07 uses topology `sros-vpls` and connects `r1:1/1/c1/1` to `ce1:1/1/c1/1` and `r1:1/1/c2/1` to `ce2:1/1/c1/1`. Lab 08 uses topology `sros-vprn` and the same single pair as lab 06. The MD-CLI command reference lists `c1-100g` as a connector breakout. Lab 02 sets that breakout so `1/1/c1/1` exists. The same option is what lab 07 sets under connector `1/1/c2`. A physical router uses the port name you record in `physical.md`, which may not contain a `c`.

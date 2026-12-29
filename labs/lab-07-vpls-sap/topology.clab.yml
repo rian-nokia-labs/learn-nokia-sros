@@ -1,0 +1,28 @@
+# Lab 07. One PE and two CEs. Not sros-pair and not sros-evpn.
+# MDA 1 matches the c1-100g breakout set in the lesson.
+name: sros-vpls
+
+mgmt:
+  network: sros-vpls-mgmt
+  ipv4-subnet: 172.31.93.0/24
+
+topology:
+  kinds:
+    nokia_srsim:
+      type: sr-1
+      image: nokia_srsim:26.7.R1
+      license: SR_SIM_license.txt
+      components:
+        - mda:
+            - slot: 1
+              type: me12-100gb-qsfp28
+  nodes:
+    r1:
+      kind: nokia_srsim
+    ce1:
+      kind: nokia_srsim
+    ce2:
+      kind: nokia_srsim
+  links:
+    - endpoints: ["r1:1/1/c1/1", "ce1:1/1/c1/1"]
+    - endpoints: ["r1:1/1/c2/1", "ce2:1/1/c1/1"]

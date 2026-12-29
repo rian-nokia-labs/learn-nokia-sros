@@ -21,7 +21,7 @@ docs:
 
 ## What you will learn
 
-Where a service sits relative to the Base router, and which service lab 06 configures.
+Where a service sits relative to the Base router, and which services the labs configure.
 
 ## Why this matters
 
@@ -33,7 +33,9 @@ The Base router is the routing instance those labs already use. A service is an 
 
 Lab 06 uses one VPLS. That VPLS learns its far end from EVPN and forwards over VXLAN. The IP interface between the two routers stays in the Base router, because that interface is how the VXLAN packets are routed. [VPLS](vpls.md) names the objects inside the service.
 
-A VPRN is a different service. It is its own routing instance. This path does not configure one yet.
+Lab 07 uses one local VPLS on a different topology. Two SAPs attach the customer ports. That VPLS has no BGP and no VXLAN. The CE addresses stay on Base router interfaces.
+
+A VPRN is a different service. It is its own routing instance. [VPRN](vprn.md) names the objects. Lab 08 builds one. The link address stays in the Base router.
 
 ## Check yourself
 
@@ -43,7 +45,10 @@ A VPRN is a different service. It is its own routing instance. This path does no
 
 - [Routing instances](../03-networking-basics/routing-instances.md)
 - [VPLS](vpls.md)
+- [VPRN](vprn.md)
 - [Lab 06](../../labs/lab-06-evpn-vxlan/README.md)
+- [Lab 07](../../labs/lab-07-vpls-sap/README.md)
+- [Lab 08](../../labs/lab-08-vprn/README.md)
 
 ## References
 

@@ -22,11 +22,11 @@ docs:
 
 ## What you will learn
 
-The SR OS objects in one EVPN-VXLAN VPLS: the service, the customer, the VNI, and the route target.
+The SR OS objects in one EVPN-VXLAN VPLS, and the SAP that attaches a customer port.
 
 ## Why this matters
 
-The Base router still forwards the link between the two lab routers. The VPLS is a different object. Lab 06 checks that EVPN built a VXLAN destination. It does not put an IP address on the VPLS.
+The Base router still forwards the link between the two lab routers. The VPLS is a different object. Lab 06 checks that EVPN built a VXLAN destination. It does not put an IP address on the VPLS. Lab 07 is a separate topology: one local VPLS, two SAPs, and no EVPN.
 
 ## Concepts
 
@@ -68,18 +68,34 @@ service {
 
 The router interface `to-peer` stays under `configure router "Base"`. It is the underlay. It is not a SAP.
 
+A SAP is the customer attachment on the service. It is not a router interface. The advanced guide's PE-1 example adds an empty `sap 1/2/1:1 { }` on a dot1q access port. A port in mode `network` cannot hold a SAP. With `encap-type dot1q`, the SAP id is the port, a colon, and the VLAN tag. Lab 06 does not add a SAP. Lab 07 does, on the connector breakout ports, and it leaves the SAP container empty.
+
+```md-cli
+service {
+    vpls "VPLS1" {
+        admin-state enable
+        service-id 1
+        customer "1"
+        sap 1/1/c1/1:1 { }
+        sap 1/1/c2/1:1 { }
+    }
+}
+```
+
 ## Check yourself
 
 - Which object owns the IP address on the link, the VPLS or the Base router?
 - What does the peer have to import so it accepts this service's routes?
+- Is a SAP a router interface?
 
 ## Related pages
 
 - [Service concepts](service-concepts.md)
 - [Lab 06](../../labs/lab-06-evpn-vxlan/README.md)
+- [Lab 07](../../labs/lab-07-vpls-sap/README.md)
 - [BGP](../04-routing/bgp.md)
 
 ## References
 
-- Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2). VNI, route distinguisher, route target, and `bgp-evpn vxlan admin-state enable`.
-- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure service vpls`. The customer must already exist. `configure service vpls vxlan source-vtep` is the non-default VTEP address.
+- Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2). VNI, route distinguisher, route target, and `bgp-evpn vxlan admin-state enable`. The PE-1 example adds an empty `sap 1/2/1:1 { }`.
+- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure service vpls`. The customer must already exist. `configure service vpls vxlan source-vtep` is the non-default VTEP address. A SAP needs an access port.

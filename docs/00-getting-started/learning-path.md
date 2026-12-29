@@ -18,7 +18,7 @@ docs:
 
 ## What you will learn
 
-The order of the labs, and which service pages are still only a map.
+The order of the labs, and which pages are still only a map.
 
 ## Why this matters
 
@@ -37,8 +37,10 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once b
 | 5 | [OSPF](../04-routing/ospf.md) and [Lab 04](../../labs/lab-04-ospf/README.md) | See that prefix learned by OSPF after the static route is gone |
 | 6 | [BGP](../04-routing/bgp.md) and [Lab 05](../../labs/lab-05-bgp/README.md) | See one eBGP session and the peer loopback in the BGP table |
 | 7 | [VPLS](../05-services/vpls.md) and [Lab 06](../../labs/lab-06-evpn-vxlan/README.md) | See one iBGP EVPN session and a VXLAN destination for a VPLS |
+| 8 | [VPLS](../05-services/vpls.md) and [Lab 07](../../labs/lab-07-vpls-sap/README.md) | Put two SAPs in one local VPLS |
+| 9 | [VPRN](../05-services/vprn.md) and [Lab 08](../../labs/lab-08-vprn/README.md) | See the peer loopback in a VPRN route table |
 
-Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. IS-IS, VPRN, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts. This repository has not run them. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
 
 ## Check yourself
 
