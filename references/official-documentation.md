@@ -16,6 +16,7 @@ Do not paste long excerpts. Cite the document number and the section.
 | EVPN-VXLAN VPLS | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2) | `nokia-sr-os-layer-2-services-evpn-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
 | VPRN service | Layer 3 Services Guide 26.7.R1, 3HE 22307 AAAB TQZZA 01, VPRN service | https://documentation.nokia.com/sr/26-7/7x50-shared/layer-3-services/vprn-service.html |
 | LDP, MPLS, and RSVP interfaces | MPLS Guide 26.7, Label Distribution Protocol | https://documentation.nokia.com/sr/26-7/7x50-shared/mpls/label-distribution-protocol-mpls.html |
+| PIM and IGMP | Multicast Routing Protocols Guide 26.7, PIM | https://documentation.nokia.com/sr/26-7/7x50-shared/multicast/pim.html |
 | MD-CLI routing examples | Unicast Routing Protocols Advanced Configuration Guide for MD-CLI, up to 26.7.R2 | `nokia-sr-os-unicast-routing-protocols-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
 | What changed since older training slides | SR OS 26.7.R1 and 26.7.R2 release notes | Fetch from the doc portal. Not yet stored in the local PDF index |
 | Deploy, license, port names, partial config | Containerlab Nokia SR OS kind | https://containerlab.dev/manual/kinds/sros/ |
@@ -48,3 +49,6 @@ Do not paste long excerpts. Cite the document number and the section.
 | `configure router "Base" ldp interface-parameters interface` | MPLS Guide 26.7, Label Distribution Protocol, and the MD-CLI command reference. Interface `admin-state` default is enable. Lab 08 also sets `ipv4 admin-state enable` |
 | `configure service vprn bgp-ipvpn mpls` with a route distinguisher, `vrf-target`, and `auto-bind-tunnel resolution-filter ldp` | Layer 3 Services Guide 26.7.R1, 3HE 22307 AAAB TQZZA 01, VPRN service. The MPLS block's shape is the PE example in EVPN for VXLAN Tunnels (Layer 3) |
 | VPRN interface `loopback` instead of `sap` | Layer 3 Services Guide 26.7.R1, VPRN service. The command reference also has an empty `loopback` container under `network-interface`. Lab 08 uses `interface` and has not been run |
+| `configure router "Base" pim` with `apply-to none`, named interfaces, and `rp ipv4 static` | Multicast Routing Protocols Guide 26.7, PIM. `configure router pim ipv4 admin-state` default is enable. Candidate BSR and candidate RP default is disable |
+| `configure router igmp interface static group starg` | MD-CLI Command Reference Guide 26.7.R1. `source` or `starg` is required. A static group on the point-to-point link toward the RP does not generate a join. `configure router igmp admin-state` default is enable |
+| `show router pim neighbor`, `show router pim interface`, `show router pim group`, `show router igmp static` | Clear, Monitor, Show, and Tools Command Reference 26.7. Labs 09 and 10 name these checks and have not been run |

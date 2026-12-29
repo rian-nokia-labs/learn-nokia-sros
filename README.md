@@ -22,7 +22,7 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](docs/00-getting-starte
 
 ## Status
 
-Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet. Labs 01–06 were run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. They stay `draft`. Labs 07 and 08 have not been run. They stay `draft`.
+Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet. Labs 01–06 were run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. They stay `draft`. Labs 07 through 10 have not been run. They stay `draft`.
 
 The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](references/official-documentation.md).
 
@@ -31,7 +31,7 @@ The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](
 | Path | What it holds |
 | --- | --- |
 | `docs/` | Concept pages, in learning order |
-| `labs/` | Hands-on labs. Labs 02–05 share one two-node topology. Labs 06, 07, and 08 each have their own. |
+| `labs/` | Hands-on labs. Labs 02–05 share one two-node topology. Labs 09 and 10 share another. Labs 06, 07, and 08 each have their own. |
 | `containerlab/` | How to obtain the SR-SIM image and where the license file lives |
 | `references/` | The Nokia books these lessons are checked against |
 | `docs/_template.md` | The template for a new lesson |

@@ -100,7 +100,7 @@ A show that stops at `--(more)--` is waiting. Space continues. `q` leaves the pa
 
 `admin save` performs a configuration save. The command reference names `admin save configure` as the form that saves the configure region. Do not save the BOF. On a 26.7.R1 SR-SIM observed on 17 Dec 2026, `admin save` rewrote `cf3:\config.cfg`. This repository has not repeated that command, so there is no sample output here.
 
-On a physical router, a `commit` is lost at reboot when auto-config-save is off and `admin save` has not run. Do not reboot to prove it. On SR-SIM, `containerlab destroy --cleanup` removes the node, so labs 01–08 still do not require a save.
+On a physical router, a `commit` is lost at reboot when auto-config-save is off and `admin save` has not run. Do not reboot to prove it. On SR-SIM, `containerlab destroy --cleanup` removes the node, so labs 01–10 still do not require a save.
 
 These labs undo a mistake before commit with `discard` or `exit all`. They do not roll the router back to an older startup file, and they do not reboot.
 

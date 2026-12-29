@@ -39,8 +39,10 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once b
 | 7 | [VPLS](../05-services/vpls.md) and [Lab 06](../../labs/lab-06-evpn-vxlan/README.md) | See one iBGP EVPN session and a VXLAN destination for a VPLS |
 | 8 | [VPLS](../05-services/vpls.md) and [Lab 07](../../labs/lab-07-vpls-sap/README.md) | Put two SAPs in one local VPLS |
 | 9 | [VPRN](../05-services/vprn.md) and [Lab 08](../../labs/lab-08-vprn/README.md) | See the peer loopback in a VPRN route table |
+| 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router |
+| 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | See one static IGMP group in PIM |
 
-Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts. This repository has not run them. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 through 10 are drafts. This repository has not run them. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
 
 ## Check yourself
 

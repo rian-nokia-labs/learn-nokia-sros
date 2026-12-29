@@ -46,7 +46,7 @@ The license banner before `[/]` is not a prompt. Wait for `[/]`. Do not enter `b
 
 Lab 06's check is `show service vxlan` and `show service id 1 vxlan instance 1 destinations`. The Ethernet Segment table on that command stays empty. There is no customer ping.
 
-[Lab 07](../../labs/lab-07-vpls-sap/README.md) adds two SAPs in one local VPLS. The IP addresses stay on the two CE router interfaces. [Lab 08](../../labs/lab-08-vprn/README.md) builds a VPRN, its own routing instance. Neither lab has been run.
+[Lab 07](../../labs/lab-07-vpls-sap/README.md) adds two SAPs in one local VPLS. The IP addresses stay on the two CE router interfaces. [Lab 08](../../labs/lab-08-vprn/README.md) builds a VPRN, its own routing instance. [Lab 09](../../labs/lab-09-pim/README.md) enables PIM on the Base router. [Lab 10](../../labs/lab-10-igmp/README.md) adds one static IGMP group on a loopback. Labs 07 through 10 have not been run.
 
 Three commands are worth memorizing before any protocol:
 
