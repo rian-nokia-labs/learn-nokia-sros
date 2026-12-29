@@ -22,17 +22,18 @@ The order of the first five labs, and what waits until after them.
 
 ## Why this matters
 
-Commit, compare, and rollback are the tools you use in every later lab. They come before OSPF on purpose.
+Commit, compare, and discard are the tools you use in every later lab. They come before OSPF on purpose. An uncommitted edit is discarded. These labs do not roll the router back and they do not reboot.
 
 ## Concepts
 
 | Order | Page or lab | You can do this when it is finished |
 | --- | --- | --- |
-| 1 | [CLI](../02-sros-fundamentals/cli-overview.md) and [Lab 01](../../labs/lab-01-first-login/README.md) | Say which CLI engine you are in |
-| 2 | [Configuration](../02-sros-fundamentals/configuration-management.md) and [Lab 02](../../labs/lab-02-interface-configuration/README.md) | Commit an address on a router interface and ping the peer |
-| 3 | [Static routing](../03-networking-basics/static-routing.md) and [Lab 03](../../labs/lab-03-static-routing/README.md) | See a static route in the route table |
-| 4 | [OSPF](../04-routing/ospf.md) and [Lab 04](../../labs/lab-04-ospf/README.md) | See that prefix learned by OSPF after the static route is gone |
-| 5 | [BGP](../04-routing/bgp.md) and [Lab 05](../../labs/lab-05-bgp/README.md) | See one eBGP session and the peer loopback |
+| 1 | [CLI](../02-sros-fundamentals/cli-overview.md) and [Lab 01](../../labs/lab-01-first-login/README.md) | Open the MD-CLI, read `show version`, and leave private mode without a commit |
+| 2 | [Configuration](../02-sros-fundamentals/configuration-management.md) and [Operational commands](../02-sros-fundamentals/operational-commands.md) | Compare a candidate, and say how `commit` differs from `admin save` |
+| 3 | [Lab 02](../../labs/lab-02-interface-configuration/README.md) | Commit an address on a router interface and ping the peer |
+| 4 | [Static routing](../03-networking-basics/static-routing.md) and [Lab 03](../../labs/lab-03-static-routing/README.md) | See a static route in the route table |
+| 5 | [OSPF](../04-routing/ospf.md) and [Lab 04](../../labs/lab-04-ospf/README.md) | See that prefix learned by OSPF after the static route is gone |
+| 6 | [BGP](../04-routing/bgp.md) and [Lab 05](../../labs/lab-05-bgp/README.md) | See one eBGP session and the peer loopback in the BGP table |
 
 After those five: IS-IS, services, logs, upgrades, NETCONF, gNMI, and Python. The pages exist so the map is visible. They are not labs yet.
 
