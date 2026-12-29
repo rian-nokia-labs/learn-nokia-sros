@@ -5,3 +5,6 @@ licenses/
 
 # Local agent config
 .grok/
+
+# Maintainer reviews and scratch. Not published.
+.local/
