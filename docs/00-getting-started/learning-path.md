@@ -42,7 +42,7 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](from-ios-xe.md) once b
 | 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router |
 | 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | See one static IGMP group in PIM |
 
-Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft. It was run once on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. That run rejected `loopback { }` with CLI `#2002`, so the static group was never configured. The fence now says `loopback true`. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. `loopback { }` was rejected with CLI `#2002`, and `loopback true` was rejected with `MGMT_CORE #2201`. The static group was never configured. There is no loopback line to type. IS-IS, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
 
 ## Check yourself
 

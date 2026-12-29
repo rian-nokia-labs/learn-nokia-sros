@@ -64,9 +64,9 @@ ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to r1 and r2 at the addresses Containerlab prints. The first session prints a Containerlab welcome and the SR OS EULA, then the MD-CLI prompt. No keypress is required. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28`. Wait until the operational state is `up` before you commit the breakout. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)`.
+SSH to r1 and r2 at the addresses Containerlab prints. SSH prints the SR OS EULA, then `[/]` and the MD-CLI prompt. No keypress is required. The Containerlab welcome and the `TiMOS-B-26.7.R1` line are on the container console. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28`. Wait until the operational state is `up` before you commit the breakout. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)`.
 
-The 2026-12-29 check deployed `sros-mcast` from this directory on image `nokia_srsim:26.7.R1`. The node banner was `TiMOS-B-26.7.R1`. Containerlab's deploy log said `version=26.7.1`. Trust the banner.
+The 2026-12-29 check deployed `sros-mcast` from this directory on image `nokia_srsim:26.7.R1`. The console banner was `TiMOS-B-26.7.R1`. Containerlab's deploy log said `version=26.7.1`. Trust the console banner. The `release` field on this page is `26.7.R2`, the top of this guide's validation range. The node that accepted this fence was `TiMOS-B-26.7.R1`.
 
 ## Configure
 
@@ -192,7 +192,7 @@ Run those on r1 and on r2. The neighbor command is the one the show guide titles
 
 ## Expected results
 
-Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The banner was `TiMOS-B-26.7.R1`. Both the underlay commit and the PIM commit were accepted on r1 and on r2. Status stays `draft`.
+Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The console banner was `TiMOS-B-26.7.R1`. Both the underlay commit and the PIM commit were accepted on r1 and on r2. A second run the same day accepted the same fences. Status stays `draft`.
 
 The first look was `No. of Neighbors: 0` and `No route to destination`, 0 of 5. About 20 seconds later, with no config change, r1's OSPF neighbor was `Full`. The line below is from after the PIM commit, when the TTL column was 33. r2's row was the same shape toward `192.0.2.10`.
 

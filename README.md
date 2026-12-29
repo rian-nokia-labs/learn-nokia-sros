@@ -22,7 +22,7 @@ If you already configure Cisco IOS-XE, read [From IOS-XE](docs/00-getting-starte
 
 ## Status
 
-Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet. Labs 01–06 were run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. They stay `draft`. Labs 07 and 08 have not been run. Lab 09 was run on that same image and stays `draft`. Lab 10's group check has not succeeded. They stay `draft`.
+Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet. Labs 01–06 were run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. They stay `draft`. Labs 07 and 08 have not been run. Lab 09 was run on that same image and stays `draft`. Lab 10's group check has not succeeded: `loopback { }` and `loopback true` were both rejected. They stay `draft`.
 
 The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](references/official-documentation.md).
 

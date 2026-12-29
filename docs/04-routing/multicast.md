@@ -28,7 +28,7 @@ Where PIM and a static IGMP group sit in the Base router.
 
 ## Why this matters
 
-OSPF learns the unicast route to the rendezvous point. PIM is a different protocol on the same router interfaces. Lab 09 checks the PIM neighbor. Lab 10 adds one static group. Lab 09 was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29, and the PIM neighbor came up. Lab 10's static group was not committed on that run. The node rejected `loopback { }` with CLI `#2002`. The lab now sets `loopback true`.
+OSPF learns the unicast route to the rendezvous point. PIM is a different protocol on the same router interfaces. Lab 09 checks the PIM neighbor. Lab 10 is where a static group would go. Lab 09 was run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29, and the PIM neighbor came up. Lab 10's static group was not committed. `TiMOS-B-26.7.R1` rejected `loopback { }` with CLI `#2002` and `loopback true` with `MGMT_CORE #2201`. Lab 10 has no loopback line to paste.
 
 ## Concepts
 
@@ -60,7 +60,7 @@ pim {
 }
 ```
 
-A static IGMP group is how the command reference tests forwarding without a receiver host. `source` and `starg` are a mandatory choice. `starg` is the (*,G) entry. A static group on the point-to-point link toward the RP does not generate a join. Lab 10 puts the group on a loopback named `"receiver"` with `loopback true`, not on `"to-peer"`.
+A static IGMP group is how the command reference tests forwarding without a receiver host. `source` and `starg` are a mandatory choice. `starg` is the (*,G) entry. A static group on the point-to-point link toward the RP does not generate a join. Lab 10 would put the group on a loopback named `"receiver"`, not on `"to-peer"`. Both loopback lines that were typed were rejected, so the group was never configured.
 
 `show router pim neighbor` lists the adjacency. On the 2026-12-29 run, r1's neighbor on `"to-peer"` was `192.0.2.1` and r2's neighbor was `192.0.2.0`. `show router pim group` lists the multicast group. Both routers printed `No Matching Entries` because the receiver was never configured. `show router igmp static` lists the static group. With IGMP unconfigured, that show printed CLI `#2005`.
 
@@ -78,5 +78,5 @@ A static IGMP group is how the command reference tests forwarding without a rece
 ## References
 
 - Multicast Routing Protocols Guide 26.7, PIM. Enable PIM, add interfaces, configure a static group-to-RP mapping, and learn the unicast route toward the RP. The MD-CLI basic example sets `admin-state enable` and `apply-to none`. The interface example names each interface and sets `admin-state enable`.
-- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure router pim ipv4 admin-state` default is enable. Candidate BSR and candidate RP `admin-state` default is disable. `configure router igmp interface static group` is a (*,G) `starg` or one or more (S,G) `source` entries. A static group on the point-to-point link toward the RP does not generate a join. `configure router igmp admin-state` default is enable. On a Base router interface, `loopback` and `port` are a choice. Lab 10 sets `loopback true`. The 2026-12-29 node rejected `loopback { }` with CLI `#2002`.
+- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure router pim ipv4 admin-state` default is enable. Candidate BSR and candidate RP `admin-state` default is disable. `configure router igmp interface static group` is a (*,G) `starg` or one or more (S,G) `source` entries. A static group on the point-to-point link toward the RP does not generate a join. `configure router igmp admin-state` default is enable. On a Base router interface, `loopback` and `port` are a choice. On `TiMOS-B-26.7.R1`, `loopback { }` was CLI `#2002` and `loopback true` was `MGMT_CORE #2201`. Lab 10 does not paste either line.
 - Clear, Monitor, Show, and Tools Command Reference 26.7. `show router pim neighbor`. `show router pim interface`. `show router pim group`. `show router igmp static`.
