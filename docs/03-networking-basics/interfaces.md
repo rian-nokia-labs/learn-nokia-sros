@@ -44,7 +44,7 @@ Read `1/1/c1/1` from the left. The first `1` is the card slot. The second `1` is
 
 `mode` is `access`, `network`, or `hybrid`. The default is `network`. `encap-type` is `null`, `dot1q`, or `qinq`. `dot1q` is one VLAN tag. `qinq` is two. The guide's breakout-port example is Configured Mode `network` and Encap Type `null`. Lab 02 sets `mode network` and does not set `encap-type`, so the link stays untagged. Until `admin-state` is `enable`, the router interface bound to the port stays down.
 
-A router interface is `configure router "Base" interface "<name>"`. The address goes there, not on the port. The `port` leaf binds the breakout port. These labs use `1/1/c1/1` with no VLAN.
+A router interface is `configure router "Base" interface "<name>"`. The address goes there, not on the port. The `port` leaf binds the breakout port. These labs use `1/1/c1/1` with no VLAN. After the commit, `show router "Base" interface "to-peer"` prints admin state and `Opr(v4/v6)`. A healthy IPv4-only row on the 2026-12-29 SR-SIM run was `Up` and `Up/Down`: IPv4 up, IPv6 down. These labs do not configure IPv6.
 
 ```md-cli
 configure router "Base" {

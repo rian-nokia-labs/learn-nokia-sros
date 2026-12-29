@@ -76,7 +76,9 @@ commit
 exit all
 ```
 
-Commit only when `compare` shows the static route leaving and OSPF arriving.
+On r2, the deleted prefix is `192.0.2.10/32`. The OSPF block stays: instance `0`, area `0.0.0.0`, interface `"to-peer"` as `point-to-point`, and interface `"system"` with `passive true`.
+
+Commit only when `compare` shows the static route leaving and OSPF arriving. If `show router "Base" ospf neighbor` is not `Full`, wait and ping again.
 
 ## Verify
 
@@ -88,13 +90,20 @@ ping 192.0.2.20
 
 ## Expected results
 
-The neighbor was `to-peer`, `192.0.2.20`, `Full`, area `0.0.0.0`. The route-table protocol was `OSPF`, preference 10, next hop `192.0.2.1`. Ping was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
+The neighbor line on r1 was:
+
+```text
+to-peer                          192.0.2.20      Full       1    0       36
+   0.0.0.0
+```
+
+The route table was `OSPF`, preference `10`, next hop `192.0.2.1`. Ping was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
-| No neighbor | The area id differs, the link interface is missing under the area, or `admin-state` is not enable. |
+| No neighbor, or the state is not `Full` | Wait and repeat the show. Then check the area id, the link interface under the area, and `admin-state`. A ping before `Full` can lose the first echoes. |
 | Neighbor is full and the /32 is missing | The system interface is not under the area, or it has no /32. |
 | Route protocol is still static | The delete did not commit. `compare` again. |
 

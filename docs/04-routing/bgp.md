@@ -15,6 +15,9 @@ docs:
   - title: "MD-CLI Command Reference, policy-options"
     document: "3HE 22309 AAAD TQZZA 01"
     source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/md-cli-command-reference/policy-options-policy-options_0.html"
+  - title: "MD-CLI Command Reference, router bgp preference"
+    document: "3HE 22309 AAAD TQZZA 01"
+    source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/md-cli-command-reference/router-router_0.html"
 ---
 
 # BGP
@@ -33,7 +36,7 @@ Lab 05 includes the accept policy. It does not turn `ebgp-default-reject-policy`
 
 Lab 05 is one eBGP session. r1 is AS 65001. r2 is AS 65002. Each neighbor is the peer's address on the lab link. The policy's default action is accept, which is the minimum statement the command reference allows. There is no `network` statement and no prefix list. `family ipv4` already defaults to `true`.
 
-On SR-SIM 26.7.R1 this policy did put the far system /32 in the BGP table. It also advertised the connected /31 and the OSPF-learned peer /32 back to its owner. The first seconds after commit can show `0/0/0`. About a minute later the summary was `3/0/3 (IPv4)`: received 3, active 0, sent 3. Active stayed 0 because OSPF, preference 10, still owned the route table. BGP preference on the neighbor was 170. Do not turn `ebgp-default-reject-policy` off. The node listed `Default Reject` under the policy and still accepted those three routes.
+On SR-SIM 26.7.R1 this policy did put the far system /32 in the BGP table. It also advertised the connected /31 and the OSPF-learned peer /32 back to its owner. The neighbor line sits at the bottom of `show router "Base" bgp summary`. The command does not print the word Established. A running `Up/Down` time is the session. The first seconds after commit can show `0/0/0 (IPv4)`. About a minute later the summary was `3/0/3 (IPv4)`: received 3, active 0, sent 3. The `/31` was flag `i`. The two `/32`s were `*i`. Active stayed 0 because `show router "Base" route-table 192.0.2.20/32` was still OSPF, preference 10. The MD-CLI command reference default for `configure router bgp preference` is 170. That number was not on the summary. Do not turn `ebgp-default-reject-policy` off. The node listed `Default Reject` under the policy and still accepted those three routes.
 
 ```md-cli
 policy-options {
@@ -51,7 +54,7 @@ Apply that statement as the group's import policy and export policy. The command
 
 ## Check yourself
 
-- The session has been established for a minute and the BGP summary is still `0/0/0`. Which object is missing?
+- The up/down timer has been running for a minute and the BGP summary is still `0/0/0`. Which object is missing?
 - Why is an empty policy statement not enough?
 
 ## Related pages
@@ -64,3 +67,4 @@ Apply that statement as the group's import policy and export policy. The command
 - Unicast Routing Protocols Guide 26.7.R1, BGP. Model-driven eBGP rejects routes until an accept policy matches. https://documentation.nokia.com/sr/26-7/7x50-shared/unicast-routing-protocols/bgp.html
 - MD-CLI Command Reference Guide 26.7.R1, `policy-statement default-action action-type`. Options include `accept`. The element is mandatory.
 - MD-CLI Command Reference Guide 26.7.R1, `configure router bgp ebgp-default-reject-policy`. `import` and `export` default to `true`.
+- MD-CLI Command Reference Guide 26.7.R1, `configure router bgp preference`. The default is 170. https://documentation.nokia.com/sr/26-7/7750-sr/books/md-cli-command-reference/router-router_0.html

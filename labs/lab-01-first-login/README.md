@@ -37,6 +37,8 @@ Every later lab starts from this prompt. If the first line is not `[/]`, stop an
 
 Operational mode looks like `[/]`. Private configuration mode looks like `[pr:/configure]`. A `*` means uncommitted edits. This lab discards those edits.
 
+A successful `commit` prints no success text. The `*` leaves the prompt. An error line means the candidate did not commit, and the `*` stays. The first commit in these labs is lab 02.
+
 ## Topology
 
 One node. No data link.
@@ -58,7 +60,7 @@ ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to the address Containerlab prints. The username is `admin`. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep. Do not copy the password into this repository. The prompt you want is the MD-CLI operational root, `[/]`.
+SSH to the address Containerlab prints. The username is `admin`. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep. Do not copy the password into this repository. The first screen is a license banner. It does not wait for a key. Ignore it and wait for the MD-CLI operational root, `[/]`.
 
 ## Configure
 
@@ -73,7 +75,7 @@ show card
 
 On SR-SIM `nokia_srsim:26.7.R1`, `show version` prints `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1`. Record that line in `physical.md`. `show card` lists the CPM and the IOM. It does not list the MDA. Lab 02 uses `show card state` for the MDA.
 
-Read the BOF. Do not enter `bof private`. The output is longer than one screen and stops at `--(more)--`. Press space to continue, or `q` to leave the pager, before you type the next command. A paste that follows this command is eaten by the pager. One line that shows the read worked is `primary-location "cf3:\config.cfg"`.
+Read the BOF. Do not enter `bof private`. The output is longer than one screen and stops at `--(more)--`. Space continues. `q` leaves the pager without reading the rest. A paste that follows this command is eaten by the pager. `primary-location "cf3:\config.cfg"` is on the first screen, so you can press `q` as soon as you see it.
 
 ```md-cli
 admin show configuration bof
@@ -86,7 +88,7 @@ configure private
 exit all
 ```
 
-`configure private` prints `INFO: CLI #2070` and the prompt becomes `[pr:/configure]`. With no edits there is no `*`. `exit all` prints `INFO: CLI #2074: Exiting private configuration mode` and returns to `[/]`. A clean session does not ask you to discard.
+`configure private` prints `INFO: CLI #2070: Entering private configuration mode` and `INFO: CLI #2061: Uncommitted changes are discarded on configuration mode exit`. The prompt becomes `[pr:/configure]`. With no edits there is no `*`. `#2061` is a notice. `exit all` prints `INFO: CLI #2074: Exiting private configuration mode` and returns to `[/]`. A clean session does not ask you to discard.
 
 ## Verify
 
@@ -99,13 +101,13 @@ You can say, out loud:
 
 ## Expected results
 
-The prompt returns to `[/]` with no `*`. `show version` still prints `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1` on this SR-SIM image. Checked on that image on 2026-12-29. Status stays `draft`.
+The license banner ends at `[/]` with no keypress. The prompt returns to `[/]` with no `*`. `show version` still prints `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1` on this SR-SIM image. `configure private` printed `#2070` and `#2061`, and `exit all` printed `#2074` without a discard question. Checked on that image on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 [Troubleshooting access](../../docs/01-lab-setup/troubleshooting-access.md).
 
-If deploy never reaches SSH, the image tag or the license does not match 26.7.R1. If the next command after the BOF show seems to vanish, you are still in `--(more)--`. Press `q`. These labs assume model-driven mode and the MD-CLI.
+If deploy never reaches SSH, the image tag or the license does not match 26.7.R1. If the screen is still the license banner, wait for `[/]`. If the next command after the BOF show seems to vanish, you are still in `--(more)--`. Press `q`. These labs assume model-driven mode and the MD-CLI.
 
 ## Check yourself
 

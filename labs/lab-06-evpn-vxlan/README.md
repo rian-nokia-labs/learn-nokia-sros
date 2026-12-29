@@ -67,7 +67,7 @@ ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28` and `up` before you commit the breakout.
+SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI. `show card state` should show MDA `1/1` as `me12-100gb-qsfp28`. Wait until the operational state is `up` before you commit the breakout. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)`.
 
 ## Configure
 
@@ -127,7 +127,15 @@ commit
 exit all
 ```
 
-On r2, use router-id and system address `192.0.2.20`, and link address `192.0.2.1`. Ping `192.0.2.10`.
+On r2, three underlay leaves change. The port, the breakout, `mode network`, the interface names, and the OSPF block stay.
+
+| Leaf | r1 | r2 |
+| --- | --- | --- |
+| `router-id` | `192.0.2.10` | `192.0.2.20` |
+| system `address` | `192.0.2.10` | `192.0.2.20` |
+| link `address` on `"to-peer"` | `192.0.2.0` | `192.0.2.1` |
+
+Before the service candidate, `show router "Base" ospf neighbor` should say `Full` and the peer system address should answer ping. On r1 that ping is `192.0.2.20`. On r2 it is `192.0.2.10`. If the neighbor is not `Full`, wait and ping again. A ping in the same moment as this commit can lose the first echoes and print `No route to destination`. Do not commit the VPLS on a partial ping.
 
 When that ping works, on r1:
 
@@ -183,42 +191,91 @@ commit
 exit all
 ```
 
-On r2, the neighbor is `192.0.2.10` and the route distinguisher is `"192.0.2.20:1"`. The AS, the route target, the VNI, and the service name stay the same.
+On r2, two service leaves change.
+
+| Leaf | r1 | r2 |
+| --- | --- | --- |
+| `neighbor` | `"192.0.2.20"` | `"192.0.2.10"` |
+| `route-distinguisher` | `"192.0.2.10:1"` | `"192.0.2.20:1"` |
+
+AS `65000`, route target `target:65000:1`, VNI `1`, service `"VPLS1"`, customer `"1"`, and group `"evpn"` stay. There is still no import or export policy.
 
 `compare` must show the VPLS and the BGP neighbor before you commit. If it shows a BOF change, `discard` and start again.
 
 ## Verify
 
+Before the service commit, on each router:
+
 ```text
 show router "Base" ospf neighbor
 ping 192.0.2.20
+```
+
+From r2, ping `192.0.2.10`. Wait for `Full` and 5 received.
+
+After both service commits, wait about a minute, then:
+
+```text
 show router "Base" bgp summary
 show service vxlan
 show service id 1 vxlan instance 1 destinations
 ```
 
-Run the ping and the later shows from r1 after both commits. From r2, ping `192.0.2.10` and run the same shows. `show router "Base" bgp summary` is the EVPN session. `show service vxlan` lists VTEPs. `show service id 1 vxlan instance 1 destinations` lists the binding learned from the inclusive multicast route.
+Run those on r1 and on r2. The neighbor block is at the bottom of `show router "Base" bgp summary`, after a long list of counters. The family token is `(Evpn)`. `0/0/0 (Evpn)` with a running `Up/Down` timer, and `No Matching Entries` in the two service shows during that minute, is the same wait lab 05 documents. It is not the signal to stop. `show service vxlan` lists VTEPs. `show service id 1 vxlan instance 1 destinations` lists the binding learned from the inclusive multicast route, and then an Ethernet Segment table.
 
 ## Expected results
 
-This repository has not run this lab. Do not treat a row in `show service vxlan` as something already seen on SR-SIM.
+Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Both commits were accepted. Customer `"1"` was already present. No `local-address` and no policy were set. Status stays `draft`.
 
-Before the second commit, the OSPF neighbor should be full and the peer system address should answer ping. That is the same underlay check lab 04 recorded on `nokia_srsim:26.7.R1`. After the second commit, look for the peer system address as a VTEP, and for a destination under service-id 1. The advanced guide says that destination appears when the inclusive multicast route arrives. Status stays `draft`.
+The first r1 underlay check was too early: no OSPF neighbor, then 5 transmitted and 2 received, with `No route to destination` on the early echoes. The retry was `Full` and 5 received. r2's first ping to `192.0.2.10` was already 5 received.
+
+At `00h00m12s` on r1 the summary still said `Total EVPN Rem Rts : 0` and the neighbor line was:
+
+```text
+192.0.2.20
+                65000       3    0 00h00m12s 0/0/0 (Evpn)
+```
+
+Both service shows said `No Matching Entries`. About a minute later, with no config change, r1 showed `Total EVPN Rem Rts : 1` and `Total EVPN Rem Act Rts : 1`:
+
+```text
+192.0.2.20
+                65000       7    0 00h01m13s 1/1/1 (Evpn)
+```
+
+`show service vxlan` listed the peer system address. `u` is the legend `U=Used`.
+
+```text
+192.0.2.20                                1             0             u
+Number of VTEPs: 1
+```
+
+The egress destination was oper `Up`, multicast `BUM`, and zero MACs:
+
+```text
+192.0.2.20                                          1          Up    BUM   0
+Number of Egress VTEP, VNI : 1
+```
+
+The Ethernet Segment table under that same command stayed `No Matching Entries`. That empty table is the result for a VPLS with no Ethernet segment and no SAP. r2 at `00h01m14s` was `1/1/1 (Evpn)` toward `192.0.2.10`, with VTEP `192.0.2.10` and the same empty Ethernet Segment table.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
-| The system address does not ping | The OSPF neighbor is not full, or the system interface is missing under area `0.0.0.0`. |
+| MDA `1/1` says `booting` or `provisioned` | Wait until the operational state is `up`. `1/2` can stay `(not equipped)`. |
+| The system ping is short of 5 received, or it says `No route to destination` | The OSPF neighbor is not `Full` yet. Wait and ping again. Do not commit the VPLS. |
 | The BGP session stays down | The neighbor is the peer system address, both AS numbers are 65000, and the group has `family evpn true`. |
-| The session is up and the EVPN routes stay empty | Stop. Do not add a policy in this lesson until a run shows the node requires one. |
+| `0/0/0 (Evpn)` and `No Matching Entries` while `Up/Down` is still under a minute | Wait. Repeat the three service shows. Do not add a policy during this window. |
+| After about a minute the EVPN routes are still empty | Stop. Do not add a policy in this lesson. The 2026-12-29 run reached `1/1/1 (Evpn)` with no policy. |
 | The VPLS commit names customer `"1"` as missing | That customer is system-provisioned. Do not create a second customer. Read the commit message and stop. |
-| No VXLAN destination | Both sides need VNI 1, the same route target, a route distinguisher, and `bgp-evpn vxlan 1 admin-state enable`, and the EVPN session has to be up. |
+| No VXLAN destination after that minute | Both sides need VNI 1, the same route target, a route distinguisher, and `bgp-evpn vxlan 1 admin-state enable`, and the EVPN session has to be up. The Ethernet Segment table can still say `No Matching Entries`. |
 
 ## Check yourself
 
 - Why is `192.0.2.0/31` not configured under the VPLS?
 - After the second commit, which address should `show service vxlan` list as the peer VTEP?
+- The Ethernet Segment table says `No Matching Entries` and the egress VTEP says `Up`. Is that the finished lab?
 
 ## Put it back
 

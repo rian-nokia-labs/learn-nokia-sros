@@ -10,5 +10,6 @@
 - Lessons teach the MD-CLI only.
 - Lab 02 explains the connector port name. `1/1/c1` is the connector. `1/1/c1/1` is the breakout port, set to Ethernet mode `network`. The lab does not set `encap-type`.
 - Added lab 06, a draft EVPN-VXLAN VPLS on its own two-node topology. The check is the EVPN session and the VXLAN destination. The lab has not been run.
+- Recorded the 2026-12-29 SR-SIM rerun of labs 01–06 in the lesson wording. Lab 06 reached `1/1/1 (Evpn)` and a VXLAN destination after about a minute, with no policy. Lessons stay `draft`. Added [From IOS-XE](docs/00-getting-started/from-ios-xe.md) and a show-reading section on the operational-commands page.
 
 `LICENSE` is still a placeholder. Do not treat the repository as licensed for reuse until that file is replaced.

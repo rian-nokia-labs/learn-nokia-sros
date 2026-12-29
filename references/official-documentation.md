@@ -36,6 +36,7 @@ Do not paste long excerpts. Cite the document number and the section.
 | `static-routes route <prefix> route-type unicast next-hop` | Same guide, and MD-CLI command reference router commands |
 | `ospf <instance> area <area-id> interface` | MD-CLI command reference. Interfaces are not added to OSPF until configured |
 | Model-driven eBGP rejects routes until an accept policy matches | Unicast Routing Protocols Guide 26.7.R1, BGP chapter. `default-action action-type accept` is a mandatory action-type in the policy-options command reference |
+| `configure router bgp preference` default 170 | MD-CLI Command Reference Guide 26.7.R1, router commands. The 2026-12-29 route-table show printed OSPF preference 10 and did not print 170 |
 | A BGP neighbor that is not on a local subnet uses the system address as its source | Unicast Routing Protocols Guide 26.7.R1, BGP sessions |
 | `configure router bgp group family evpn` and `rapid-update evpn` | MD-CLI Command Reference Guide 26.7.R1, router commands. The group's `family ipv4` default is false |
 | `configure service vpls` with `vxlan instance vni`, `bgp` route distinguisher and route target, and `bgp-evpn vxlan admin-state enable` | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, EVPN for VXLAN Tunnels (Layer 2) |

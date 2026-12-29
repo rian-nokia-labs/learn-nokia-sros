@@ -11,6 +11,8 @@ The subject is the operating system. The same lessons run on a physical Nokia ro
 3. [Learning path](docs/00-getting-started/learning-path.md)
 4. [Lab 01, first login](labs/lab-01-first-login/README.md)
 
+If you already configure Cisco IOS-XE, read [From IOS-XE](docs/00-getting-started/from-ios-xe.md) before lab 01.
+
 ## Two ways to practice
 
 | Environment | How you start |
@@ -20,7 +22,7 @@ The subject is the operating system. The same lessons run on a physical Nokia ro
 
 ## Status
 
-Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet.
+Every lesson is a draft until its commands have been checked against the SR OS 26.7 books and, for `status: lab-verified`, actually run. Nothing in this repository is lab-verified yet. Labs 01–06 were run on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. They stay `draft`.
 
 The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](references/official-documentation.md).
 

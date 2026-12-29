@@ -56,6 +56,7 @@ You do not need:
 ## Related pages
 
 - [What SR OS is](what-is-sros.md)
+- [From IOS-XE](from-ios-xe.md)
 - [Learning path](learning-path.md)
 
 ## References

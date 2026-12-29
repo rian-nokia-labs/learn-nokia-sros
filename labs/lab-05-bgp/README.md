@@ -16,6 +16,9 @@ docs:
   - title: "MD-CLI Command Reference, policy-options"
     document: "3HE 22309 AAAD TQZZA 01"
     source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/md-cli-command-reference/policy-options-policy-options_0.html"
+  - title: "MD-CLI Command Reference, router bgp preference"
+    document: "3HE 22309 AAAD TQZZA 01"
+    source: "https://documentation.nokia.com/sr/26-7/7750-sr/books/md-cli-command-reference/router-router_0.html"
 ---
 
 # Lab 05 — BGP
@@ -91,7 +94,15 @@ commit
 exit all
 ```
 
-On r2, set `autonomous-system 65002`, `peer-as 65001`, and neighbor `192.0.2.0`. Use the same policy name.
+On r2, three leaves change. The policy and the group name stay.
+
+| Leaf | r1 | r2 |
+| --- | --- | --- |
+| `autonomous-system` | `65001` | `65002` |
+| `peer-as` | `65002` | `65001` |
+| `neighbor` | `"192.0.2.1"` | `"192.0.2.0"` |
+
+`policy-statement "lab-accept"`, `default-action action-type accept`, and group `"e-lab"` stay. Leave `family` unset.
 
 `export { policy ["lab-accept"] }` committed on 26.7.R1. Do not disable `ebgp-default-reject-policy`. Neighbor detail can list the policy and, under it, `Default Reject`. The routes were still accepted.
 
@@ -100,29 +111,50 @@ On r2, set `autonomous-system 65002`, `peer-as 65001`, and neighbor `192.0.2.0`.
 ```text
 show router "Base" bgp summary
 show router "Base" bgp routes
+show router "Base" route-table 192.0.2.20/32
 ping 192.0.2.20
 ```
 
-`show router "Base" bgp routes` is the command that listed the BGP table on this image. It did not need a family qualifier.
+`show router "Base" bgp routes` is the command that listed the BGP table on this image. It did not need a family qualifier. The neighbor block in `show router "Base" bgp summary` is at the bottom, after a long list of counters. The column is `State|Rcv/Act/Sent (Addr Family)`. This command does not print the word Established. A running `Up/Down` time is the session. Lab 05's family token is `(IPv4)`.
 
-Wait about a minute after commit before you treat an empty table as a failure. At 9 seconds the summary was `0/0/0 (IPv4)` and routes said `No Matching Entries Found`. At about one minute it was `Established` and `3/0/3 (IPv4)`: received 3, active 0, sent 3.
+Wait about a minute after commit before you treat an empty table as a failure. At `00h00m05s` on r1 the neighbor line was:
+
+```text
+192.0.2.1
+                65002       3    0 00h00m05s 0/0/0 (IPv4)
+```
+
+`show router "Base" bgp routes` said `No Matching Entries Found`. At `00h01m08s` the same neighbor was `3/0/3 (IPv4)`: received 3, active 0, sent 3.
 
 ## Expected results
 
-On r1 the BGP table included `*i 192.0.2.20/32` via `192.0.2.1`. On r2 it included `*i 192.0.2.10/32` via `192.0.2.0`. `*i` means valid and originated as IGP. The active count stayed 0. OSPF, preference 10, still owned the route table. BGP neighbor preference was 170. The same policy advertised the OSPF /32 back to its owner with MED 1. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
+On r1 the BGP table had three routes. The connected `/31` was `i`, with no `*`. Both `/32`s were `*i`. `*` means valid. `i` means originated as IGP. The `/31` belongs in the table. Leave it.
+
+The flag line of each entry is below. The next hop and the AS path follow on the next lines of the real show.
+
+```text
+i     192.0.2.0/31                                       None        None
+*i    192.0.2.10/32                                      None        1
+*i    192.0.2.20/32                                      None        None
+Routes : 3
+```
+
+`*i 192.0.2.20/32` was via `192.0.2.1`. The prefix advertised back to its owner, `192.0.2.10/32`, carried MED `1`. On r2 the mirror was `i 192.0.2.0/31` via `192.0.2.0`, `*i 192.0.2.10/32` via `192.0.2.0`, and `*i 192.0.2.20/32` via `192.0.2.0` with MED `1`. The active count stayed 0.
+
+`show router "Base" route-table 192.0.2.20/32` was `OSPF`, preference `10`, next hop `192.0.2.1`. That command did not print a BGP preference. The MD-CLI command reference default for `configure router bgp preference` is 170, which is why OSPF still owns the route table. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
 | Neighbor idle or active | Link ping, `peer-as`, and `admin-state` on bgp, the group, and the neighbor. |
-| Neighbor established, `0/0/0` in the first seconds | Wait about a minute and repeat `show router "Base" bgp summary`. `0/0/0` at 9 seconds was normal on this image. |
+| `Up/Down` is a few seconds and the count is `0/0/0 (IPv4)` | Wait about a minute and repeat `show router "Base" bgp summary`. `0/0/0` at 5 seconds was normal on this image. The word Established is not in this show. |
 | Still `0/0/0` after a minute | The accept policy is not on import and export, or `action-type` is not `accept`. Do not disable `ebgp-default-reject-policy`. |
 | Policy paste fails | Use `?` under `export`. Keep `ebgp-default-reject-policy` at its default. |
 
 ## Check yourself
 
-- Why is `0/0/0` a minute after the session is established a failed lab, and why is the same reading at 9 seconds not?
+- Why is `0/0/0 (IPv4)` a minute after the up/down timer started a failed lab, and why is the same reading at 5 seconds not?
 - What did `default-action action-type accept` advertise besides this router's system address?
 
 ## Put it back
@@ -144,3 +176,4 @@ On hardware, delete the BGP group, the neighbor, and the policy statement in a p
 
 - Unicast Routing Protocols Guide 26.7.R1, BGP chapter. Model-driven eBGP rejects routes until an accept policy matches.
 - MD-CLI Command Reference Guide 26.7.R1, `default-action action-type` and `ebgp-default-reject-policy`.
+- MD-CLI Command Reference Guide 26.7.R1, `configure router bgp preference`. The default is 170. The route-table show on this run printed OSPF preference 10 and did not print 170.

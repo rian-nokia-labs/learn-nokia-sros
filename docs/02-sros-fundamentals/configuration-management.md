@@ -29,7 +29,7 @@ The MD-CLI edits a candidate. The router does not use that candidate until `comm
 
 ## Concepts
 
-Use private configuration mode. It gives you a candidate of your own. Other sessions keep theirs. Uncommitted edits are discarded when you leave, after the CLI asks you to confirm.
+Use private configuration mode. It gives you a candidate of your own. Other sessions keep theirs. On entry the CLI prints `INFO: CLI #2061: Uncommitted changes are discarded on configuration mode exit`. That line is a notice. If you leave with edits still in the candidate, the CLI asks before it discards them. A candidate with no edits does not ask.
 
 ```md-cli
 configure private
@@ -45,11 +45,13 @@ What those commands do:
 | --- | --- |
 | `configure private` | Enters private mode and moves you to `/configure`. The prompt starts with `[pr:`. |
 | `compare` | Shows uncommitted edits. A line that starts with `+` is only in the candidate. A line that starts with `-` is only in the baseline. |
-| `commit` | Validates the candidate and copies it to the running configuration. |
+| `commit` | Validates the candidate and copies it to the running configuration. Success prints no success text. The `*` leaves the prompt. An error line leaves the `*` in place. |
 | `discard` | Drops uncommitted edits and stays in configuration mode. |
 | `exit all` | Leaves configuration mode. If edits remain, the CLI asks before it discards them. |
 
 A `*` in the prompt means the candidate has uncommitted edits. A `!` means someone else committed after your baseline was taken. These labs are single-user, so you should see `*` and you should not need `update`.
+
+These labs do not plant a rejected commit. If `commit` prints an error, the running configuration is unchanged. Read the line, `discard` or fix the candidate, `compare`, and `commit` again.
 
 `commit comment "text"` stores a comment in the commit history. Read it with:
 

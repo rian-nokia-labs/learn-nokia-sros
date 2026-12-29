@@ -36,6 +36,8 @@ A VNI is the VXLAN network identifier configured under `vxlan instance`. The adv
 
 The route distinguisher identifies the service's routes from this router. The route target is what the peer imports. Both sides of lab 06 use `target:65000:1`. Enabling `bgp-evpn vxlan` is what advertises the inclusive multicast route. The guide says that advertisement does not wait for a SAP, and the received route creates the VXLAN binding.
 
+On SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29, that destination was the peer system address, egress VNI 1, oper state `Up`, multicast `BUM`, and zero MACs, about a minute after the session's up/down timer started. The Ethernet Segment table on the same command stayed empty. Lab 06 quotes the rows.
+
 ```md-cli
 service {
     vpls "VPLS1" {

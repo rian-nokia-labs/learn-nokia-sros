@@ -25,7 +25,7 @@ docs:
 
 ## What you will learn
 
-The MD-CLI commands that read the router, inspect a candidate, and write the startup file. Labs 01–05 already use the show commands. This page puts them next to `admin`.
+The MD-CLI commands that read the router, inspect a candidate, and write the startup file. Labs 01–06 already use the show commands. This page puts them next to `admin`, and it says how to read the columns those shows print.
 
 ## Why this matters
 
@@ -62,15 +62,31 @@ Run these from `[/]`. On SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29:
 | --- | --- | --- |
 | Release | `show version` | `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1` |
 | CPM and IOM | `show card` | The CPM and the IOM. No MDA row |
-| MDA | `show card state` | MDA `1/1` as `me12-100gb-qsfp28` after the lab 02 topology set it. Wait until the row says `up`, not `booting` |
-| Port | `show port 1/1/c1/1` | Admin up, oper up, physical link yes, after lab 02's commit |
-| Router interface | `show router "Base" interface "to-peer"` | The address from lab 02 |
-| Static route | `show router "Base" static-route` | `Act N` until the next hop is `admin-state enable` |
-| Route table | `show router "Base" route-table 192.0.2.20/32` | `Static`, then `OSPF` after lab 04 |
-| OSPF neighbor | `show router "Base" ospf neighbor` | `Full` on `to-peer` |
-| BGP | `show router "Base" bgp summary` | `0/0/0` at 9 seconds, `3/0/3 (IPv4)` about a minute later |
+| MDA | `show card state` | MDA `1/1` as `me12-100gb-qsfp28`. Wait until operational state is `up`. `booting` and `provisioned` both mean not yet. `1/2` can stay `(not equipped)` |
+| Port | `show port 1/1/c1/1` | Admin up, oper up, physical link yes, Configured Mode `network`, Encap Type `null` |
+| Router interface | `show router "Base" interface "to-peer"` | Admin `Up`, oper `Up/Down`. That is IPv4 up and IPv6 down |
+| Static route | `show router "Base" static-route` | `Act N` until the next hop is `admin-state enable`, then `Act Y` |
+| Route table | `show router "Base" route-table 192.0.2.20/32` | `Proto` `Static` and `Pref` `5`, then `OSPF` and `10` after lab 04 |
+| OSPF neighbor | `show router "Base" ospf neighbor` | `Full` on `to-peer`. Wait for that word before you trust the ping |
+| BGP | `show router "Base" bgp summary` | Neighbor line at the bottom. `0/0/0 (IPv4)` at a few seconds, `3/0/3 (IPv4)` about a minute later. Lab 06's token is `(Evpn)` |
 
 `ping` is the same kind of command. Lab 02 pings the peer's link address. Lab 03 pings the peer's system address.
+
+## Reading the show
+
+Read this section before lab 02. The columns are what SR-SIM `nokia_srsim:26.7.R1` printed on 2026-12-29.
+
+A `*` on the prompt means the candidate is uncommitted. `compare` is the diff. A successful `commit` prints no success text, and the `*` leaves. An error line keeps the `*`.
+
+`show router "Base" interface "to-peer"` heads the oper column `Opr(v4/v6)`. On r1 the row was `Up` and `Up/Down` with `192.0.2.0/31`. `Up/Down` means IPv4 is up and IPv6 is down. These labs do not configure IPv6.
+
+`show router "Base" static-route` has an `Act` column. `Y` means the next hop is installed. `N` means the route committed and is not in the route table. Lab 03's installed row was prefix `192.0.2.20/32`, preference `5`, type `NH`, `Act Y`.
+
+`show router "Base" route-table` has `Proto` and `Pref`. A lower preference is the route the router uses. Lab 03 printed `Static` and `5`. Lab 04 and lab 05 printed `OSPF` and `10` for `192.0.2.20/32`.
+
+`show router "Base" bgp summary` prints a long block of counters, then the heading `BGP Summary`, then the neighbor. The neighbor line is at the bottom. Read `Up/Down` and `State|Rcv/Act/Sent (Addr Family)`. The command does not print the word Established. Lab 05's family token is `(IPv4)`: `0/0/0` in the first seconds, `3/0/3` about a minute later. Lab 06's token is `(Evpn)`: `0/0/0` in the first seconds, `1/1/1` about a minute later. `show service vxlan` is a different command. `No Matching Entries` there during that minute is the wait.
+
+A show that stops at `--(more)--` is waiting. Space continues. `q` leaves the pager.
 
 ## Reading configuration
 
@@ -84,7 +100,7 @@ Run these from `[/]`. On SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29:
 
 `admin save` performs a configuration save. The command reference names `admin save configure` as the form that saves the configure region. Do not save the BOF. On a 26.7.R1 SR-SIM observed on 17 Dec 2026, `admin save` rewrote `cf3:\config.cfg`. This repository has not repeated that command, so there is no sample output here.
 
-On a physical router, a `commit` is lost at reboot when auto-config-save is off and `admin save` has not run. Do not reboot to prove it. On SR-SIM, `containerlab destroy --cleanup` removes the node, so labs 01–05 still do not require a save.
+On a physical router, a `commit` is lost at reboot when auto-config-save is off and `admin save` has not run. Do not reboot to prove it. On SR-SIM, `containerlab destroy --cleanup` removes the node, so labs 01–06 still do not require a save.
 
 These labs undo a mistake before commit with `discard` or `exit all`. They do not roll the router back to an older startup file, and they do not reboot.
 
@@ -97,6 +113,7 @@ These labs undo a mistake before commit with `discard` or `exit all`. They do no
 
 - [Configuration management](configuration-management.md)
 - [File system](file-system.md)
+- [From IOS-XE](../00-getting-started/from-ios-xe.md)
 - [Lab 01](../../labs/lab-01-first-login/README.md)
 - [Backups](../06-operations/backups.md)
 

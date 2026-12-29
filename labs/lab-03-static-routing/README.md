@@ -80,7 +80,14 @@ commit
 exit all
 ```
 
-On r2, use router-id and system address `192.0.2.20`, and a static route for `192.0.2.10/32` with next hop `192.0.2.0`.
+On r2, four leaves change. The interface name and both `admin-state enable` leaves stay.
+
+| Leaf | r1 | r2 |
+| --- | --- | --- |
+| `router-id` | `192.0.2.10` | `192.0.2.20` |
+| system `address` | `192.0.2.10` | `192.0.2.20` |
+| static `route` | `192.0.2.20/32` | `192.0.2.10/32` |
+| `next-hop` | `"192.0.2.1"` | `"192.0.2.0"` |
 
 An empty `next-hop "192.0.2.1" { }` commits and does not install a route. `show router "Base" static-route` then shows the prefix with `Act N`. The route table says `No. of Routes: 0`. Ping says `No route to destination`. Help lists `admin-state` as `enable|disable` and prints no default. `admin-state enable` is part of the paste, not a follow-up.
 
@@ -97,7 +104,14 @@ Run those on r1. The static table should not say `Act N`. The route-table protoc
 
 ## Expected results
 
-Ping to `192.0.2.20` was 5 transmitted, 5 received after `admin-state enable`. The same ping with an empty next hop returned `No route to destination`. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
+Ping to `192.0.2.20` was 5 transmitted, 5 received after `admin-state enable`. The same ping with an empty next hop returned `No route to destination`. With `admin-state enable`, the static table on r1 was:
+
+```text
+192.0.2.20/32                                 0           1      5    NH   Y
+   192.0.2.1                                   to-peer
+```
+
+`Act` was `Y`. The route table was `Static`, preference `5`, next hop `192.0.2.1`. `commit` printed no success text. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
