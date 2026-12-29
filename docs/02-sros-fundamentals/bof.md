@@ -32,6 +32,8 @@ Read the BOF from the MD-CLI with an admin show. The classic engine can print it
 admin show configuration bof
 ```
 
+On a 24-row terminal this output stops at `--(more)--`. Press space, or `q`, before the next command. A paste queued behind this show is consumed by the pager. `primary-location "cf3:\config.cfg"` is one line that shows the read worked.
+
 ```classic
 show bof
 ```

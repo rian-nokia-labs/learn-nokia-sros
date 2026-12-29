@@ -23,7 +23,7 @@ docs:
 
 ## What you will learn
 
-How to open the MD-CLI, read the prompt, switch engines, and read the BOF without writing it.
+How to open the MD-CLI, read the prompt, read the BOF without writing it, and leave a private candidate without a commit.
 
 ## Why this matters
 
@@ -53,13 +53,16 @@ Fill in [physical.md](physical.md). Use the console or the management address yo
 
 ## On Containerlab
 
-From this directory, with your license linked as `SR_SIM_license.txt`:
+Link a license that matches `TiMOS-B-26.7.R1`, then deploy. The image tag and the license log line are in [Containerlab](../../docs/01-lab-setup/containerlab.md).
 
 ```bash
+ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to the address Containerlab prints. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep.
+SSH to the address Containerlab prints. The username is `admin`. The password is the one published on the Containerlab Nokia SR OS page. Change it after this lab if the node is yours to keep. Do not copy the password into this repository.
+
+Stay in the MD-CLI for every later lab. `//` switches to the classic engine and back. These labs do not type classic configuration.
 
 ## Configure
 
@@ -72,23 +75,9 @@ show version
 show card
 ```
 
-`show version` includes the TiMOS build. Record it in `physical.md`. `show card` shows the CPM and the line card. On SR-SIM type `sr-1` you should see a CPM and one card.
+On SR-SIM `nokia_srsim:26.7.R1`, `show version` prints `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1`. Record that line in `physical.md`. `show card` lists the CPM and the IOM. It does not list the MDA. Lab 02 uses `show card state` for the MDA.
 
-Switch engines and come back. Configuration commands in the classic engine should be refused. Show commands should still run.
-
-```md-cli
-//
-show version
-//
-```
-
-```classic
-//
-show version
-//
-```
-
-Read the BOF. Do not enter `bof private`.
+Read the BOF. Do not enter `bof private`. The output is longer than one screen and stops at `--(more)--`. Press space to continue, or `q` to leave the pager, before you type the next command. A paste that follows this command is eaten by the pager. One line that shows the read worked is `primary-location "cf3:\config.cfg"`.
 
 ```md-cli
 admin show configuration bof
@@ -101,26 +90,33 @@ configure private
 exit all
 ```
 
-If the CLI asks whether to discard changes, answer yes. You should not have made any.
+`configure private` prints `INFO: CLI #2070` and the prompt becomes `[pr:/configure]`. With no edits there is no `*`. `exit all` prints `INFO: CLI #2074: Exiting private configuration mode` and returns to `[/]`. A clean session does not ask you to discard.
+
+```classic
+# Recognition only. Do not type this lab in the classic engine.
+# // switches engines. Walking into a context is allowed and creates nothing.
+# A value is refused while configuration-mode is model-driven:
+# MINOR: CLI Modification of the configuration is not allowed - 'model-driven' management interface configuration mode active.
+```
 
 ## Verify
 
 You can say, out loud:
 
-- the TiMOS release
+- the TiMOS release from `show version`
 - whether the first prompt line was `[/]`
-- that `//` changed engines and a second `//` restored the MD-CLI
-- that you did not commit
+- that you read the BOF and did not open `bof private`
+- that you entered private mode and left it without a commit
 
 ## Expected results
 
-The prompt returns to `[/]` with no `*`. `show version` still prints the same TiMOS line as when you started.
+The prompt returns to `[/]` with no `*`. `show version` still prints `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1` on this SR-SIM image. Checked on that image on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 [Troubleshooting access](../../docs/01-lab-setup/troubleshooting-access.md).
 
-If `//` does nothing, you are not at a CLI prompt. If a classic configuration command is accepted, the node is not in model-driven mode. Stop and read [Classic CLI and MD-CLI](../../docs/02-sros-fundamentals/classic-vs-mdcli.md) before lab 02. These labs assume the default.
+If deploy never reaches SSH, the image tag or the license does not match 26.7.R1. If the next command after the BOF show seems to vanish, you are still in `--(more)--`. Press `q`. These labs assume model-driven mode and the MD-CLI.
 
 ## Check yourself
 
@@ -146,4 +142,4 @@ On hardware, log out. Do not save and do not reboot.
 
 - System Management Guide 26.7.R1, sections 3.1, 3.5.2, and the BOF region.
 - MD-CLI User Guide 26.7, operational mode and `configure private`.
-- This lab has not been executed in this repository. Status stays `draft`.
+- Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.

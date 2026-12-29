@@ -49,7 +49,7 @@ No new topology. If the nodes were destroyed, repeat labs 02 and 03 first.
 
 On both routers, delete the static route that points at the peer's system address. On r1 that prefix is `192.0.2.20/32`. On r2 it is `192.0.2.10/32`.
 
-The `delete` line is the MD-CLI list delete for that route key. If the CLI rejects the key order, use `?` under `static-routes` and delete the key it shows. Do not commit a half-deleted candidate.
+`delete route <prefix> route-type unicast` is the key the 26.7.R1 node accepted. `compare` shows that route removed, including `admin-state enable`, and the OSPF interfaces added. The interface name is `to-peer`, the name lab 02 created.
 
 ```md-cli
 configure private
@@ -77,13 +77,11 @@ exit all
 ```
 
 ```classic
-# Refused while configuration-mode is model-driven.
-# configure router ospf 0 area 0.0.0.0 interface "to-peer" interface-type point-to-point
-# configure router ospf 0 area 0.0.0.0 interface "to-peer" no shutdown
-# configure router ospf 0 no shutdown
+# Recognition only. Type the MD-CLI block above.
+# The interface name is "to-peer", not "to-r2".
 ```
 
-`compare` should show the static route leaving and OSPF arriving. Commit only when both are in the diff.
+Commit only when `compare` shows the static route leaving and OSPF arriving.
 
 ## Verify
 
@@ -95,7 +93,7 @@ ping 192.0.2.20
 
 ## Expected results
 
-The neighbor is full. The route-table protocol for the far /32 is OSPF, not static. Ping still works. Draft until a 26.7 node shows that.
+The neighbor was `to-peer`, `192.0.2.20`, `Full`, area `0.0.0.0`. The route-table protocol was `OSPF`, preference 10, next hop `192.0.2.1`. Ping was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 

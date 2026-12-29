@@ -37,7 +37,7 @@ A router interface is `configure router "Base" interface "<name>"`. The Router C
 
 ```md-cli
 configure router "Base" {
-    interface "to-r2" {
+    interface "to-peer" {
         admin-state enable
         port 1/1/c1/1
         ipv4 {

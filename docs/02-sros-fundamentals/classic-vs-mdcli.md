@@ -32,7 +32,7 @@ Release 26.7 defaults to model-driven configuration mode. The MD-CLI is the engi
 | mixed | Classic CLI | Read-write, and MD-CLI is also read-write |
 | classic | Classic CLI | Read-write. MD-CLI configuration is read-only |
 
-These labs leave the mode at model-driven. Do not change it to practice a classic script.
+These labs leave the mode at model-driven and stay in the MD-CLI. Do not change the mode to practice a classic script. On SR-SIM 26.7.R1, `//` printed `INFO: CLI #2050: Classic CLI modification of the configuration is not allowed`. Entering `configure router interface "to-peer"` was allowed and created no interface. `address 192.0.2.0/31` was refused with `MINOR: CLI Modification of the configuration is not allowed - 'model-driven' management interface configuration mode active.`
 
 `//` is the engine switch. It is not a comment. Type it alone at the prompt. Type it again to come back.
 

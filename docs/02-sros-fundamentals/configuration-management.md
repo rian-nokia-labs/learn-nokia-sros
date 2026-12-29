@@ -58,13 +58,16 @@ A `*` in the prompt means the candidate has uncommitted edits. A `!` means someo
 show system management-interface commit-history
 ```
 
-Classic configuration has no candidate. The equivalent of "make it so" is the command itself. Shown here so you can recognize a script. Do not run it while the node is model-driven.
+These labs type the MD-CLI only. Classic configuration has no candidate. On a model-driven node a classic context such as `configure router interface "to-peer"` is accepted and creates nothing. A value is refused:
+
+```text
+MINOR: CLI Modification of the configuration is not allowed - 'model-driven' management interface configuration mode active.
+```
 
 ```classic
-configure router interface "to-peer"
-address 192.0.2.0/31
-no shutdown
-exit
+# Recognition only. Do not type this in the labs.
+# address 192.0.2.0/31
+# no shutdown
 ```
 
 ## Check yourself

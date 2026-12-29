@@ -26,7 +26,16 @@ SR-SIM is SR OS in a container. The image and the license come from Nokia. This 
 
 ## Before you start
 
-Install Containerlab on a host that can run containers. Download SR-SIM 26.7.R1 from the Nokia Support Portal and tag it `nokia_srsim:26.7.R1`. Details and the license link are in [containerlab/README.md](../../containerlab/README.md).
+Install Containerlab. The install command is on the [Containerlab installation page](https://containerlab.dev/install/). Download SR-SIM 26.7.R1 from the Nokia Support Portal.
+
+The topology looks up the image name `nokia_srsim:26.7.R1`. Load the portal tarball, then tag that name if the loaded image uses a different repository:
+
+```bash
+docker image load -i srsim.tar.xz
+docker tag registry.srlinux.dev/pub/nokia_srsim:26.7.R1 nokia_srsim:26.7.R1
+```
+
+Skip the `docker tag` line when `docker images` already lists `nokia_srsim:26.7.R1`. Deploy does not create an SSH server until that tag and a matching license both exist. More detail is in [containerlab/README.md](../../containerlab/README.md).
 
 ## Concepts
 
@@ -42,9 +51,17 @@ Kind is `nokia_srsim`. Type `sr-1` is one container. Do not start with a distrib
 From the lab directory:
 
 ```bash
-ln -s /path/to/your-license.txt SR_SIM_license.txt
+ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
+
+The license has to match the image. After deploy, the container log should contain:
+
+```text
+Loading TiMOS License for 'TiMOS-B-26.7.R1' ... OK
+```
+
+A key from another release logs `Could not find a license matching version for 'TiMOS-B-26.7.R1'` and `ERROR: System not compatible with license`. The node then reboot-loops and SSH never opens. Stop and link a 26.7 key. Do not wait through that loop.
 
 When the lesson is finished:
 
@@ -56,7 +73,7 @@ That destroy command is for the virtual lab only.
 
 ## If it fails
 
-A missing license or a missing image stops the deploy before SSH exists. Fix that before you debug the CLI. See [Troubleshooting access](troubleshooting-access.md).
+A missing image tag, or a license that does not match `TiMOS-B-26.7.R1`, stops the lab before SSH exists. Fix that before you debug the CLI. See [Troubleshooting access](troubleshooting-access.md).
 
 ## Related pages
 

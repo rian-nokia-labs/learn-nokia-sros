@@ -42,7 +42,7 @@ A:admin@node-2#
 
 Help on the current word is `?`. Help does not change configuration. Tab completes a keyword. Neither of those enters configuration mode.
 
-`show version` is an operational command. It runs from the operational root and also from inside an implicit configuration session when it does not try to navigate away. The line you want includes the TiMOS build. A 26.7.R1 image uses `TiMOS-B-26.7.R1`. The chassis name on that line is the platform, which is why these lessons do not hard-code one chassis.
+`show version` is an operational command. It runs from the operational root. The line you want includes the TiMOS build. SR-SIM type `sr-1` at `nokia_srsim:26.7.R1` printed `TiMOS-B-26.7.R1 both/x86_64 Nokia 7750 SR-1` on 2026-12-29. The chassis name on that line is the platform.
 
 ## Check yourself
 

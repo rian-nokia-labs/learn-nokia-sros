@@ -7,8 +7,13 @@ Virtual labs use Containerlab kind `nokia_srsim` and integrated type `sr-1`. Tha
 This repository does not contain the router image or a license.
 
 1. Download the SR-SIM image for Release 26.7.R1 from the Nokia Support Portal.
-2. Load it and tag it `nokia_srsim:26.7.R1`.
-3. Put the license file outside the git tree and point the topology at it.
+2. Load it with `docker image load -i srsim.tar.xz`. The topology looks up `nokia_srsim:26.7.R1`. If `docker images` shows 26.7.R1 under another repository, tag it:
+
+   ```bash
+   docker tag registry.srlinux.dev/pub/nokia_srsim:26.7.R1 nokia_srsim:26.7.R1
+   ```
+
+3. Put a license that matches `TiMOS-B-26.7.R1` outside the git tree and point the topology at it. A key from another release does not boot this image.
 
 The topology files set:
 
@@ -20,10 +25,10 @@ license: SR_SIM_license.txt
 From the lab directory, link your license without copying it into git:
 
 ```bash
-ln -s /path/to/your-license.txt SR_SIM_license.txt
+ln -sfn /path/to/your-26.7-license.txt SR_SIM_license.txt
 ```
 
-`SR_SIM_license.txt` and `*.lic` are gitignored.
+`SR_SIM_license.txt` and `*.lic` are gitignored. After deploy, success in the container log is `Loading TiMOS License for 'TiMOS-B-26.7.R1' ... OK`. `Could not find a license matching version for 'TiMOS-B-26.7.R1'` means the key is for another release. The node reboot-loops and port 22 stays closed. Link a matching key and deploy again.
 
 The username and password Containerlab applies are published in the credentials section of the [Nokia SR OS kind page](https://containerlab.dev/manual/kinds/sros/). Change the password after the first login. Do not commit it.
 

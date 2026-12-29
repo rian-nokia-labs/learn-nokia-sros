@@ -31,7 +31,9 @@ Classic CLI keeps the old accept-everything default. These labs stay in the MD-C
 
 ## Concepts
 
-Lab 05 is one eBGP session. r1 is AS 65001. r2 is AS 65002. Each neighbor is the peer's address on the lab link. The policy's default action is accept, which is the minimum statement the command reference allows. It accepts the routes this session can advertise. In this lab that is the connected link and the system address. There is no community, AS-path filter, or route reflector.
+Lab 05 is one eBGP session. r1 is AS 65001. r2 is AS 65002. Each neighbor is the peer's address on the lab link. The policy's default action is accept, which is the minimum statement the command reference allows. There is no `network` statement and no prefix list. `family ipv4` already defaults to `true`.
+
+On SR-SIM 26.7.R1 this policy did put the far system /32 in the BGP table. It also advertised the connected /31 and the OSPF-learned peer /32 back to its owner. The first seconds after commit can show `0/0/0`. About a minute later the summary was `3/0/3 (IPv4)`: received 3, active 0, sent 3. Active stayed 0 because OSPF, preference 10, still owned the route table. BGP preference on the neighbor was 170. Do not turn `ebgp-default-reject-policy` off. The node listed `Default Reject` under the policy and still accepted those three routes.
 
 ```md-cli
 policy-options {
@@ -56,7 +58,7 @@ Apply that statement as the group's import policy and export policy. The command
 
 ## Check yourself
 
-- The session is established and each route table has no BGP prefix. Which object is missing?
+- The session has been established for a minute and the BGP summary is still `0/0/0`. Which object is missing?
 - Why is an empty policy statement not enough?
 
 ## Related pages

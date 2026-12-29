@@ -70,6 +70,7 @@ router "Base" {
     static-routes {
         route 192.0.2.20/32 route-type unicast {
             next-hop "192.0.2.1" {
+                admin-state enable
             }
         }
     }
@@ -82,35 +83,34 @@ exit all
 On r2, use router-id and system address `192.0.2.20`, and a static route for `192.0.2.10/32` with next hop `192.0.2.0`.
 
 ```classic
-# Refused while configuration-mode is model-driven.
-# configure router interface "system" address 192.0.2.10/32
-# configure router interface "system" no shutdown
-# configure router static-route-entry 192.0.2.20/32 next-hop 192.0.2.1
+# Recognition only. Type the MD-CLI block above.
+# The next hop needs admin-state enable or the route is not installed.
 ```
 
-The classic next-hop path is the one named in the Router Configuration Guide. Confirm the address form with classic `?` if you are on a mixed-mode node. Do not switch the lab node to classic mode to try it.
+An empty `next-hop "192.0.2.1" { }` commits and does not install a route. `show router "Base" static-route` then shows the prefix with `Act N`. The route table says `No. of Routes: 0`. Ping says `No route to destination`. Help lists `admin-state` as `enable|disable` and prints no default. `admin-state enable` is part of the paste, not a follow-up.
 
 ## Verify
 
 ```text
 show router "Base" interface "system"
+show router "Base" static-route
 show router "Base" route-table 192.0.2.20/32
 ping 192.0.2.20
 ```
 
-Run those on r1. The route-table entry for 192.0.2.20/32 should name the static protocol, not OSPF or BGP.
+Run those on r1. The static table should not say `Act N`. The route-table protocol is `Static`, preference 5.
 
 ## Expected results
 
-Ping to the far system address works. Ping to the far link address still works. This lab is draft until that output is captured from a 26.7 node.
+Ping to `192.0.2.20` was 5 transmitted, 5 received after `admin-state enable`. The same ping with an empty next hop returned `No route to destination`. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
-| Link ping works, system ping fails | The static route is missing, or the next hop is not the peer's link address. |
+| Static table shows `Act N`, route table is empty | The next hop has no `admin-state enable`. Add that leaf and commit again. |
+| Link ping works, system ping fails | The static route is missing, inactive, or the next hop is not the peer's link address. |
 | Route exists and ping fails | r2's system interface is down, or r2 has no route back to 192.0.2.10/32. |
-| `next-hop` help offers `admin-state` | Set it to `enable` if the route is not installed. The guide's short example does not always print that leaf. |
 
 ## Check yourself
 

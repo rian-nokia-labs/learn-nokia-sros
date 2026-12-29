@@ -21,7 +21,7 @@ Do not paste long excerpts. Cite the document number and the section.
 ## Still open before lab 01 can be marked reviewed
 
 - The 26.7 release notes are not in the local PDF index.
-- The Clear, Monitor, Show, and Tools Command Reference file name is not pinned yet. `show version` and `show card` are described as operational show commands and were used on an SR-SIM 26.7.R1 node outside this repository. This repository has not re-run them.
+- The Clear, Monitor, Show, and Tools Command Reference file name is not pinned yet. `show version`, `show card`, and `show card state` were run from this repository on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Lessons that use them stay `draft`.
 
 ## Commands these drafts rely on
 

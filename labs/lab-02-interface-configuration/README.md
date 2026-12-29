@@ -56,7 +56,15 @@ ln -s /path/to/your-license.txt SR_SIM_license.txt
 containerlab deploy -t topology.clab.yml
 ```
 
-SSH to r1 and r2 at the addresses Containerlab prints.
+SSH to r1 and r2 at the addresses Containerlab prints. Stay in the MD-CLI.
+
+Before the candidate, on each node:
+
+```text
+show card state
+```
+
+`show card` lists the IOM and the CPM. It does not list the MDA. `show card state` does. MDA `1/1` should be `me12-100gb-qsfp28` and `up`. If that row says `booting`, wait and repeat. On Containerlab 0.83.0 the `components` block under `kinds` in this topology did set that MDA. Do not move it because `show card` omitted the row. MDA `1/2` can stay `(not equipped)`. That did not block `1/1/c1/1`.
 
 ## Configure
 
@@ -93,13 +101,8 @@ exit all
 On r2, use the same blocks with address `192.0.2.1`.
 
 ```classic
-# Refused while configuration-mode is model-driven. Shown so you can read an older script.
-# configure port 1/1/c1 connector breakout c1-100g
-# configure port 1/1/c1 no shutdown
-# configure port 1/1/c1/1 no shutdown
-# configure router interface "to-peer" address 192.0.2.0/31
-# configure router interface "to-peer" port 1/1/c1/1
-# configure router interface "to-peer" no shutdown
+# Recognition only. Type the MD-CLI block above.
+# Classic configuration values are refused while configuration-mode is model-driven.
 ```
 
 `compare` must show the port and the interface before you commit. If it shows a BOF change, `discard` and start again.
@@ -116,13 +119,14 @@ Run the ping from r1. From r2, ping `192.0.2.0`.
 
 ## Expected results
 
-`compare` listed the new port and interface. After commit the prompt has no `*`. Ping gets replies. This repository has not executed this lab. Treat a syntax error as a reason to read the `?` help and the port command reference, not as a reason to guess a different leaf.
+`compare` listed the connector, the breakout port, and `interface "to-peer"`. `commit` was accepted with no extra prompt. `show port 1/1/c1/1` was admin up, oper up, physical link yes, 100 Gbps. Ping from each side was 5 transmitted, 5 received. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
-| Breakout is rejected | The MDA type in the topology is `me12-100gb-qsfp28`. `c1-100g` is a documented option. If help lists a different 100 G option for this card, use that option and write it in `physical.md`. |
+| `show card` has no MDA row | Run `show card state`. Wait until `1/1` is `up`, not `booting`. The type on this topology is `me12-100gb-qsfp28`. |
+| Breakout is rejected | `c1-100g` committed on that MDA on 26.7.R1. If help lists a different 100 G option for your card, use that option and write it in `physical.md`. |
 | Interface is down | Port `admin-state` is still disable, or the connector was not enabled. |
 | Ping times out and the interface is up | You are pinging a management address, or r2 does not have 192.0.2.1. |
 

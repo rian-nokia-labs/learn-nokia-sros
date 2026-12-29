@@ -26,7 +26,7 @@ How to bring up one eBGP session and accept routes with a default action.
 
 ## Why this matters
 
-A model-driven eBGP neighbor rejects routes until a policy accepts them. The session can be established and still install nothing.
+A model-driven eBGP neighbor rejects routes until a policy accepts them. After this policy commits, the BGP table fills over about a minute. The route table can still show OSPF. The check is the BGP table.
 
 ## Before you start
 
@@ -34,7 +34,7 @@ The lab 02 link pings. Lab 03 system addresses are still configured. OSPF from l
 
 ## Concepts
 
-r1 AS 65001, r2 AS 65002. Neighbor address is the peer's address on the lab link. Policy `lab-accept` has `default-action action-type accept`. That is wider than a prefix list. In this lab the routes available to export are the connected link and the system address.
+r1 AS 65001, r2 AS 65002. The neighbor is a list under `bgp`, not a child of the group. Policy `lab-accept` has `default-action action-type accept`. There is no `network` statement. `family ipv4` defaults to `true`. The policy is wider than the system /32: on the 26.7.R1 pair it also exported the connected /31 and the OSPF-learned peer /32.
 
 ## Topology
 
@@ -94,17 +94,11 @@ exit all
 On r2, set `autonomous-system 65002`, `peer-as 65001`, and neighbor `192.0.2.0`. Use the same policy name.
 
 ```classic
-# Refused while configuration-mode is model-driven.
-# configure router policy-options policy-statement "lab-accept" default-action accept
-# configure router autonomous-system 65001
-# configure router bgp group "e-lab" peer-as 65002
-# configure router bgp group "e-lab" export "lab-accept"
-# configure router bgp group "e-lab" import "lab-accept"
-# configure router bgp group "e-lab" neighbor 192.0.2.1
-# configure router bgp no shutdown
+# Recognition only. Type the MD-CLI block above.
+# The neighbor is not indented under the group in MD-CLI.
 ```
 
-The group's `export { policy ["lab-accept"] }` block is the MD-CLI info form of the `export policy` leaf-list in the command reference. If the paste is rejected, set the policy with the help under `group "e-lab" export` and record the working line in the worksheet. Do not disable `ebgp-default-reject-policy`.
+`export { policy ["lab-accept"] }` committed on 26.7.R1. Do not disable `ebgp-default-reject-policy`. Neighbor detail can list the policy and, under it, `Default Reject`. The routes were still accepted.
 
 ## Verify
 
@@ -114,26 +108,27 @@ show router "Base" bgp routes
 ping 192.0.2.20
 ```
 
-`show router bgp routes` is the show command the unicast guide's examples use for received BGP routes. If the help on your node nests it under a family, follow that help. The check is: the far system address is present as a BGP route.
+`show router "Base" bgp routes` is the command that listed the BGP table on this image. It did not need a family qualifier.
+
+Wait about a minute after commit before you treat an empty table as a failure. At 9 seconds the summary was `0/0/0 (IPv4)` and routes said `No Matching Entries Found`. At about one minute it was `Established` and `3/0/3 (IPv4)`: received 3, active 0, sent 3.
 
 ## Expected results
 
-The summary shows the neighbor established. Each router has the peer's system address from BGP. Draft until captured on 26.7.
-
-OSPF may also have that prefix. BGP still has its own route. The check is the BGP table, not "BGP won the route table." Preference can leave OSPF installed in the route table. That is fine for this lab.
+On r1 the BGP table included `*i 192.0.2.20/32` via `192.0.2.1`. On r2 it included `*i 192.0.2.10/32` via `192.0.2.0`. `*i` means valid and originated as IGP. The active count stayed 0. OSPF, preference 10, still owned the route table. BGP neighbor preference was 170. The same policy advertised the OSPF /32 back to its owner with MED 1. Checked on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. Status stays `draft`.
 
 ## If it fails
 
 | What you see | What to check |
 | --- | --- |
 | Neighbor idle or active | Link ping, `peer-as`, and `admin-state` on bgp, the group, and the neighbor. |
-| Neighbor established, zero prefixes | The accept policy is not on import and export, or `action-type` is not `accept`. |
+| Neighbor established, `0/0/0` in the first seconds | Wait about a minute and repeat `show router "Base" bgp summary`. `0/0/0` at 9 seconds was normal on this image. |
+| Still `0/0/0` after a minute | The accept policy is not on import and export, or `action-type` is not `accept`. Do not disable `ebgp-default-reject-policy`. |
 | Policy paste fails | Use `?` under `export`. Keep `ebgp-default-reject-policy` at its default. |
 
 ## Check yourself
 
-- Why is a session with zero prefixes still a failed lab?
-- What does `default-action action-type accept` accept in this lab, beyond the system address?
+- Why is `0/0/0` a minute after the session is established a failed lab, and why is the same reading at 9 seconds not?
+- What did `default-action action-type accept` advertise besides this router's system address?
 
 ## Put it back
 

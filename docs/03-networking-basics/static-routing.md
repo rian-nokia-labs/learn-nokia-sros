@@ -40,10 +40,13 @@ The Router Configuration Guide shows a direct next hop like this:
 static-routes {
     route 192.0.2.20/32 route-type unicast {
         next-hop "192.0.2.1" {
+            admin-state enable
         }
     }
 }
 ```
+
+The Router Configuration Guide's short example omits `admin-state`. The command reference lists `enable` and `disable` and does not print a default. On SR-SIM 26.7.R1 an empty next hop commits and stays inactive (`Act N`). The route table stays empty until the leaf is `enable`. Lab 03 sets it.
 
 ```classic
 # Classic configuration is refused while configuration-mode is model-driven.

@@ -32,7 +32,7 @@ The context is `configure router "Base" ospf <instance> area <area-id> interface
 ospf 0 {
     admin-state enable
     area 0.0.0.0 {
-        interface "to-r2" {
+        interface "to-peer" {
             admin-state enable
             interface-type point-to-point
         }
@@ -49,7 +49,7 @@ ospf 0 {
 # Classic path: configure router ospf area <id> interface <name>
 ```
 
-`interface-type point-to-point` is the command-reference keyword for an Ethernet link that has only two routers. Lab 04 sets it so the adjacency is not waiting on a DR election. Confirm the leaf on the node with `?` before you commit if the help text differs. This block is draft until the lab is run.
+`interface-type point-to-point` is the command-reference keyword for an Ethernet link that has only two routers. Lab 04 sets it on `interface "to-peer"`. On SR-SIM 26.7.R1 that neighbor went `Full`. Use that same interface name. `to-r2` is not the interface lab 02 creates.
 
 Remove the lab 03 static route in the same candidate. One protocol should own the remote system address when you look at the route table.
 
