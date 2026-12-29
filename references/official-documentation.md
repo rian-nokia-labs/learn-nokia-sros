@@ -13,6 +13,7 @@ Do not paste long excerpts. Cite the document number and the section.
 | Connector and breakout port names, Ethernet mode, encapsulation | Interface Configuration Guide 26.7.R1, 3HE 22305 AAAB TQZZA 01, Port types | https://documentation.nokia.com/sr/26-7/7750-sr/books/interface-configuration/ports.html |
 | Router interfaces and static routes | Router Configuration Guide 26.7.R1, IP router configuration | https://documentation.nokia.com/sr/26-7/7x50-shared/router-configuration/ip-router-configuration.html |
 | OSPF, BGP, and route policy | Unicast Routing Protocols Guide 26.7.R1 | https://documentation.nokia.com/sr/26-7/7x50-shared/unicast-routing-protocols/bgp.html and the route-policies chapter beside it |
+| EVPN-VXLAN VPLS | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2) | `nokia-sr-os-layer-2-services-evpn-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
 | MD-CLI routing examples | Unicast Routing Protocols Advanced Configuration Guide for MD-CLI, up to 26.7.R2 | `nokia-sr-os-unicast-routing-protocols-advanced-configuration-guide-md-cli-26.7.r2.pdf` |
 | What changed since older training slides | SR OS 26.7.R1 and 26.7.R2 release notes | Fetch from the doc portal. Not yet stored in the local PDF index |
 | Deploy, license, port names, partial config | Containerlab Nokia SR OS kind | https://containerlab.dev/manual/kinds/sros/ |
@@ -35,3 +36,6 @@ Do not paste long excerpts. Cite the document number and the section.
 | `static-routes route <prefix> route-type unicast next-hop` | Same guide, and MD-CLI command reference router commands |
 | `ospf <instance> area <area-id> interface` | MD-CLI command reference. Interfaces are not added to OSPF until configured |
 | Model-driven eBGP rejects routes until an accept policy matches | Unicast Routing Protocols Guide 26.7.R1, BGP chapter. `default-action action-type accept` is a mandatory action-type in the policy-options command reference |
+| A BGP neighbor that is not on a local subnet uses the system address as its source | Unicast Routing Protocols Guide 26.7.R1, BGP sessions |
+| `configure router bgp group family evpn` and `rapid-update evpn` | MD-CLI Command Reference Guide 26.7.R1, router commands. The group's `family ipv4` default is false |
+| `configure service vpls` with `vxlan instance vni`, `bgp` route distinguisher and route target, and `bgp-evpn vxlan admin-state enable` | Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, EVPN for VXLAN Tunnels (Layer 2) |

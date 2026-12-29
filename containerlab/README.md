@@ -43,8 +43,8 @@ containerlab destroy -t topology.clab.yml --cleanup
 
 `destroy --cleanup` is the virtual reset. Do not tell someone on a physical router to run it.
 
-A file named `*.partial.cfg` is appended to Containerlab's default startup configuration. A full `.cfg` replaces that default and can leave SSH closed. The first five labs ship no startup configuration. You type the commands.
+A file named `*.partial.cfg` is appended to Containerlab's default startup configuration. A full `.cfg` replaces that default and can leave SSH closed. These labs ship no startup configuration. You type the commands.
 
 ## Port name in these labs
 
-The shared topology connects `r1:1/1/c1/1` to `r2:1/1/c1/1` and sets MDA 1 to `me12-100gb-qsfp28`. The MD-CLI command reference lists `c1-100g` as a connector breakout. Lab 02 sets that breakout so `1/1/c1/1` exists. A physical router uses the port name you record in `physical.md`, which may not contain a `c`.
+The labs 02–05 topology connects `r1:1/1/c1/1` to `r2:1/1/c1/1` and sets MDA 1 to `me12-100gb-qsfp28`. Lab 06 uses the same port pair on its own topology, `sros-evpn`. The MD-CLI command reference lists `c1-100g` as a connector breakout. Lab 02 sets that breakout so `1/1/c1/1` exists. A physical router uses the port name you record in `physical.md`, which may not contain a `c`.

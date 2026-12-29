@@ -9,5 +9,6 @@
 - Added an operational-commands page for the show commands and `admin save`. These labs discard an uncommitted edit. They do not roll back or reboot.
 - Lessons teach the MD-CLI only.
 - Lab 02 explains the connector port name. `1/1/c1` is the connector. `1/1/c1/1` is the breakout port, set to Ethernet mode `network`. The lab does not set `encap-type`.
+- Added lab 06, a draft EVPN-VXLAN VPLS on its own two-node topology. The check is the EVPN session and the VXLAN destination. The lab has not been run.
 
 `LICENSE` is still a placeholder. Do not treat the repository as licensed for reuse until that file is replaced.

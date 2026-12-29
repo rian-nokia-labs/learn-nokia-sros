@@ -18,7 +18,7 @@ docs:
 
 ## What you will learn
 
-The order of the first five labs, and what waits until after them.
+The order of the labs, and which service pages are still only a map.
 
 ## Why this matters
 
@@ -34,8 +34,9 @@ Commit, compare, and discard are the tools you use in every later lab. They come
 | 4 | [Static routing](../03-networking-basics/static-routing.md) and [Lab 03](../../labs/lab-03-static-routing/README.md) | See a static route in the route table |
 | 5 | [OSPF](../04-routing/ospf.md) and [Lab 04](../../labs/lab-04-ospf/README.md) | See that prefix learned by OSPF after the static route is gone |
 | 6 | [BGP](../04-routing/bgp.md) and [Lab 05](../../labs/lab-05-bgp/README.md) | See one eBGP session and the peer loopback in the BGP table |
+| 7 | [VPLS](../05-services/vpls.md) and [Lab 06](../../labs/lab-06-evpn-vxlan/README.md) | See one iBGP EVPN session and a VXLAN destination for a VPLS |
 
-After those five: IS-IS, services, logs, upgrades, NETCONF, gNMI, and Python. The pages exist so the map is visible. They are not labs yet.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. IS-IS, VPRN, logs, upgrades, NETCONF, gNMI, and Python still have pages so the map is visible. They are not labs yet.
 
 ## Check yourself
 

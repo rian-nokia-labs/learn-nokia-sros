@@ -4,29 +4,80 @@ slug: vpls
 phase: "05-services"
 release: "26.7.R2"
 status: draft
-clis: []
+clis: [md-cli]
 environments: [physical, sr-sim]
-prerequisites: []
+prerequisites:
+  - service-concepts.md
+  - ../04-routing/bgp.md
 docs:
-  - title: "Official documentation index"
-    document: "SR OS 26.7"
-    source: "../../references/official-documentation.md"
+  - title: "Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, EVPN for VXLAN Tunnels (Layer 2)"
+    document: "3HE 20793 AAAH TQZZA"
+    source: "nokia-sr-os-layer-2-services-evpn-advanced-configuration-guide-md-cli-26.7.r2.pdf"
+  - title: "MD-CLI Command Reference Guide, service commands"
+    document: "3HE 22309 AAAD TQZZA 01"
+    source: "nokia-sr-os-md-cli-command-reference-26.7.r1.pdf"
 ---
 
 # VPLS
 
 ## What you will learn
 
-Nothing yet. This page holds a place in the map.
+The SR OS objects in one EVPN-VXLAN VPLS: the service, the customer, the VNI, and the route target.
 
 ## Why this matters
 
-VPLS is a Layer 2 service. It is not required for the first five labs.
+The Base router still forwards the link between the two lab routers. The VPLS is a different object. Lab 06 checks that EVPN built a VXLAN destination. It does not put an IP address on the VPLS.
+
+## Concepts
+
+A VPLS is a Layer 2 service. A customer is the owner recorded on that service. Customer `"1"` is already on the router. The service references it. It does not create it.
+
+A VNI is the VXLAN network identifier configured under `vxlan instance`. The advanced guide uses the same VNI on each router in its example, and the value has to be unique among the services on one router. A VTEP is the VXLAN tunnel endpoint. In that guide the VTEP address you look up is the far router's system address. Lab 06 does not set `source-vtep`. That leaf is how you choose an address other than the system address.
+
+The route distinguisher identifies the service's routes from this router. The route target is what the peer imports. Both sides of lab 06 use `target:65000:1`. Enabling `bgp-evpn vxlan` is what advertises the inclusive multicast route. The guide says that advertisement does not wait for a SAP, and the received route creates the VXLAN binding.
+
+```md-cli
+service {
+    vpls "VPLS1" {
+        admin-state enable
+        service-id 1
+        customer "1"
+        vxlan {
+            instance 1 {
+                vni 1
+            }
+        }
+        bgp 1 {
+            route-distinguisher "192.0.2.10:1"
+            route-target {
+                export "target:65000:1"
+                import "target:65000:1"
+            }
+        }
+        bgp-evpn {
+            vxlan 1 {
+                admin-state enable
+                vxlan-instance 1
+            }
+        }
+    }
+}
+```
+
+The router interface `to-peer` stays under `configure router "Base"`. It is the underlay. It is not a SAP.
+
+## Check yourself
+
+- Which object owns the IP address on the link, the VPLS or the Base router?
+- What does the peer have to import so it accepts this service's routes?
 
 ## Related pages
 
-- [Learning path](../00-getting-started/learning-path.md)
+- [Service concepts](service-concepts.md)
+- [Lab 06](../../labs/lab-06-evpn-vxlan/README.md)
+- [BGP](../04-routing/bgp.md)
 
 ## References
 
-- [Official documentation](../../references/official-documentation.md)
+- Layer 2 Services and EVPN Advanced Configuration Guide for MD-CLI, up to 26.7.R2, 3HE 20793 AAAH TQZZA, EVPN for VXLAN Tunnels (Layer 2). VNI, route distinguisher, route target, and `bgp-evpn vxlan admin-state enable`.
+- MD-CLI Command Reference Guide 26.7.R1, 3HE 22309 AAAD TQZZA 01. `configure service vpls`. The customer must already exist. `configure service vpls vxlan source-vtep` is the non-default VTEP address.

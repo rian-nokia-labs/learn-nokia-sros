@@ -29,7 +29,7 @@ The validation release is SR OS 26.7.R1 / 26.7.R2. See [official documentation](
 | Path | What it holds |
 | --- | --- |
 | `docs/` | Concept pages, in learning order |
-| `labs/` | Hands-on labs. Labs 02–05 share one two-node topology |
+| `labs/` | Hands-on labs. Labs 02–05 share one two-node topology. Lab 06 has its own. |
 | `containerlab/` | How to obtain the SR-SIM image and where the license file lives |
 | `references/` | The Nokia books these lessons are checked against |
 | `docs/_template.md` | The template for a new lesson |
