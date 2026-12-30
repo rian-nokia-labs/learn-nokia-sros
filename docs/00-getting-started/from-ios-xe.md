@@ -56,12 +56,14 @@ Open these at that lab.
 | an OSPF `network` statement | `ospf 0`, area `0.0.0.0`, interface `"to-peer"` with `interface-type point-to-point`, and interface `"system"` with `passive true`. Delete the static route in the same candidate. Wait until the neighbor says `Full`. |
 | a neighbor nested under the BGP process, and a `network` statement | The neighbor is a sibling of the group. The group holds `peer-as` and the policy. `default-action action-type accept` is the statement that accepts routes. Leave `ebgp-default-reject-policy` at its default. Read `Up/Down` and `Rcv/Act/Sent`. The summary does not print the word Established. `0/0/0` in the first seconds is the wait. |
 | one more session on the same routers for EVPN | Lab 06 is a new topology. Both routers are AS 65000. The neighbor is the peer system /32. The group sets `family evpn true` and does not set `ipv4`. There is no policy unless a run after the one-minute wait still has no EVPN routes. |
+| an IS-IS NET that includes a system ID you type | Lab 11 is a new topology. You set `area-address` only. The system ID is derived from the router ID. Interface `"to-peer"` is `point-to-point`. Interface `"system"` is an empty container. Leave `level-capability` unset. |
+| `update-source Loopback0` on an iBGP neighbor in the same AS | Lab 12 uses the lab 11 pair. Both routers are AS 65000. The neighbor is the peer system /32. There is no policy and no `local-address`. `0/0/0` with a running timer is the session when nothing is exported. |
 
 `show version` should contain `TiMOS-B-26.7.R1`. `show card` is the CPM and the IOM. `show card state` is the MDA. Wait until MDA `1/1` operational state is `up`.
 
 Lab 06's check is `show service vxlan` and `show service id 1 vxlan instance 1 destinations`. The Ethernet Segment table on that command stays empty. There is no customer ping.
 
-Labs 07, 08, 09, and 10 are later rows on the learning path. Do not open them from this page.
+Labs 07, 08, 09, 10, 11, and 12 are later rows on the learning path. Do not open them from this page.
 
 ## Check yourself
 

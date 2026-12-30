@@ -17,5 +17,6 @@
 - Recorded the same day's rerun. `loopback true` was rejected with `MGMT_CORE #2201`. Lab 10 no longer pastes a loopback line. The `TiMOS-B-26.7.R1` banner is on the container console. SSH starts at the EULA. Lessons stay `draft`.
 - The learning path is the only start order. Lab 10's path cell matches its stop. Concept-page command blocks say to paste the lab. The Containerlab page lists every topology and leaves the shared pair up through lab 05. Lessons stay `draft`.
 - Lab 09 now calls lab 10 a stop. Each lab names its path row. The image to run is `nokia_srsim:26.7.R1`. Lessons stay `draft`.
+- Added lab 11, a draft IS-IS adjacency on topology `sros-isis`, and lab 12, a draft iBGP session on that same pair. Neither lab has been run. Lessons stay `draft`.
 
 `LICENSE` is still a placeholder. Do not treat the repository as licensed for reuse until that file is replaced.

@@ -41,6 +41,8 @@ If you already configure Cisco IOS-XE, read the three commands and the first tab
 | 9 | [VPRN](../05-services/vprn.md) and [Lab 08](../../labs/lab-08-vprn/README.md) | See the peer loopback in a VPRN route table |
 | 10 | [Multicast](../04-routing/multicast.md) and [Lab 09](../../labs/lab-09-pim/README.md) | See a PIM neighbor on the Base router. New pair, not the lab 02 topology |
 | 11 | [Multicast](../04-routing/multicast.md) and [Lab 10](../../labs/lab-10-igmp/README.md) | You will not commit a static group. There is no loopback line to type |
+| 12 | [IS-IS](../04-routing/isis.md) and [Lab 11](../../labs/lab-11-isis/README.md) | See an IS-IS adjacency in state `Up`, and ping the peer system address. New pair |
+| 13 | [BGP](../04-routing/bgp.md) and [Lab 12](../../labs/lab-12-ibgp/README.md) | See one iBGP session to the peer system address. The summary can stay `0/0/0` |
 
 The image to run is `nokia_srsim:26.7.R1`. The front matter `release` `26.7.R2` is the top of the book range, not a second image.
 
@@ -50,12 +52,13 @@ The image to run is `nokia_srsim:26.7.R1`. The front matter `release` `26.7.R2` 
 | 02–05 | One pair. Leave it up through lab 05 |
 | 06, 07, 08 | Each its own |
 | 09–10 | One pair. Lab 10 is a stop |
+| 11–12 | One pair. Leave it up through lab 12 |
 
 The file for each row is on [Containerlab](../01-lab-setup/containerlab.md).
 
-Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft on its own pair. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. You will not commit a static group. There is no loopback line to type.
+Lab 06 is a draft. It checks the EVPN control plane. It does not ping through the VPLS. It was run once on SR-SIM `nokia_srsim:26.7.R1` on 2026-12-29. The EVPN session and the VXLAN destination appeared after about a minute. Labs 07 and 08 are drafts and have not been run. Lab 09 is a draft on its own pair. It was run on that same image. The PIM neighbor on `"to-peer"` came up. Lab 10 is a draft. You will not commit a static group. There is no loopback line to type. Labs 11 and 12 are drafts on their own pair. They have not been run.
 
-IS-IS, logs, upgrades, NETCONF, gNMI, and Python are map pages. They are not labs yet.
+Logs, upgrades, NETCONF, gNMI, and Python are map pages. They are not labs yet.
 
 ## Check yourself
 

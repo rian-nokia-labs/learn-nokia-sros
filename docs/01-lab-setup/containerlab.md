@@ -47,6 +47,7 @@ Skip the `docker tag` line when `docker images` already lists `nokia_srsim:26.7.
 | 07 | One PE and two CEs. [topology](../../labs/lab-07-vpls-sap/topology.clab.yml) |
 | 08 | VPRN on its own pair. [topology](../../labs/lab-08-vprn/topology.clab.yml) |
 | 09–10 | PIM, then the IGMP stop, on one pair. [topology](../../labs/lab-09-pim/topology.clab.yml) |
+| 11–12 | IS-IS, then iBGP, on one pair. Leave it up through lab 12. [topology](../../labs/lab-11-isis/topology.clab.yml) |
 
 Kind is `nokia_srsim`. Type `sr-1` is one container. Do not start with a distributed chassis.
 
@@ -67,7 +68,7 @@ Loading TiMOS License for 'TiMOS-B-26.7.R1' ... OK
 
 A key from another release logs `Could not find a license matching version for 'TiMOS-B-26.7.R1'` and `ERROR: System not compatible with license`. The node then reboot-loops and SSH never opens. Stop and link a 26.7 key. Do not wait through that loop.
 
-Destroy only the topology named in that lab's Put it back. Labs 02–05 share one file. Leave it up through lab 05.
+Destroy only the topology named in that lab's Put it back. Labs 02–05 share one file. Leave it up through lab 05. Labs 11–12 share one file. Leave it up through lab 12.
 
 ```bash
 containerlab destroy -t topology.clab.yml --cleanup

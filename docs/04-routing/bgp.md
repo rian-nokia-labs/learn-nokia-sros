@@ -24,7 +24,7 @@ docs:
 
 ## What you will learn
 
-Why a new eBGP session on a model-driven node exchanges nothing until a policy accepts routes.
+Why a new eBGP session on a model-driven node exchanges nothing until a policy accepts routes. Lab 12 is the iBGP session on the lab 11 pair: the same AS, the neighbor at the peer system address, and no accept policy.
 
 ## Why this matters
 
@@ -54,6 +54,33 @@ Apply that statement as the group's import policy and export policy. The command
 
 `ebgp-default-reject-policy import` and `export` both default to `true` in the MD-CLI command reference. Leave them true.
 
+## iBGP on the lab 11 pair
+
+Lab 12 stays inside AS 65000 on both routers. The neighbor is the peer system address, `192.0.2.20` on r1 and `192.0.2.10` on r2. The Unicast Routing Protocols Guide says a neighbor that is not on a local subnet uses the system address as its source. Leave `local-address` unset.
+
+`ebgp-default-reject-policy` is the eBGP reject. Lab 12 does not add an accept policy. The check is the BGP summary. `0/0/0` with a running up/down timer is the result when nothing is exported. The route table can still show the route from lab 11. Leave `family` unset.
+
+> Context only. Paste the block in [Lab 12](../../labs/lab-12-ibgp/README.md), not this one.
+
+```md-cli
+router "Base" {
+    autonomous-system 65000
+    bgp {
+        admin-state enable
+        group "ibgp" {
+            admin-state enable
+            peer-as 65000
+        }
+        neighbor "192.0.2.20" {
+            admin-state enable
+            group "ibgp"
+        }
+    }
+}
+```
+
+On r2 the neighbor is `"192.0.2.10"`. The autonomous system and `peer-as` stay 65000.
+
 ## Check yourself
 
 - The up/down timer has been running for a minute and the BGP summary is still `0/0/0`. Which object is missing?
@@ -62,7 +89,9 @@ Apply that statement as the group's import policy and export policy. The command
 ## Related pages
 
 - [OSPF](ospf.md)
+- [IS-IS](isis.md)
 - [Lab 05](../../labs/lab-05-bgp/README.md)
+- [Lab 12](../../labs/lab-12-ibgp/README.md)
 
 ## References
 

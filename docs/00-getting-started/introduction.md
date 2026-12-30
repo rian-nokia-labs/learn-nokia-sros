@@ -29,7 +29,7 @@ Read [Prerequisites](prerequisites.md), then follow the [learning path](learning
 
 ## Concepts
 
-Labs 01–06 and lab 09 record output from a 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1`. They stay `draft`. Labs 07 and 08 have not been run. Lab 10 has no loopback line to type. A command block on a concept page is context. Paste the block in the lab.
+Labs 01–06 and lab 09 record output from a 2026-12-29 run on SR-SIM `nokia_srsim:26.7.R1`. They stay `draft`. Labs 07 and 08 have not been run. Lab 10 has no loopback line to type. Labs 11 and 12 have not been run. A command block on a concept page is context. Paste the block in the lab.
 
 The commands you type are MD-CLI. Configuration sits in a candidate until you commit it.
 
